@@ -114,15 +114,15 @@
      2) ALBATO_WEBHOOK — полный адрес вебхука из Albato
         (Подключения -> "Заявки с лендинга" -> скопируйте ссылку целиком)
      ============================================================ */
-  window.METRIKA_ID = 00000000; // ← ЗАМЕНИТЕ на номер счётчика
-  window.ALBATO_WEBHOOK = "ВСТАВЬТЕ_ССЫЛКУ_ВЕБХУКА"; // ← ЗАМЕНИТЕ на ссылку вебхука
+  window.METRIKA_ID = 115000707; // ← ЗАМЕНИТЕ на номер счётчика
+  window.ALBATO_WEBHOOK = "https://h.albato.ru/wh/38/1lf1sr8/onu2a4Tt5sYUNnck3T166ZdwpN2Y_UHyQYj6xwzlLWg/"; // ← ЗАМЕНИТЕ на ссылку вебхука
 
   // Цели Метрики (идентификаторы совпадают с целями в Метрике)
   function quizStart()  { if (typeof ym !== "undefined") ym(window.METRIKA_ID, "reachGoal", "step1_done"); }
   function quizTerm()   { if (typeof ym !== "undefined") ym(window.METRIKA_ID, "reachGoal", "step2_done"); }
   function leadSent()   { if (typeof ym !== "undefined") ym(window.METRIKA_ID, "reachGoal", "lead_sent"); }
 </script>
-<noscript><div><img src="https://mc.yandex.ru/watch/00000000" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+<noscript><div><img src="https://mc.yandex.ru/watch/115000707" style="position:absolute; left:-9999px;" alt=""></div></noscript>
 <!-- /Yandex.Metrika -->
 </head>
 <body>
@@ -149,6 +149,7 @@
   <div id="errBox" class="hidden">
     <h2>Не удалось отправить</h2>
     <p>Проверьте интернет и попробуйте ещё раз. Если не выходит — позвоните нам, поможем оформить заявку.</p>
+    <button class="btn" id="retryBtn">Попробовать ещё раз</button>
   </div>
 
   <div class="foot">Оклейка авто плёнкой · Краснодар · Работаем ежедневно</div>
@@ -329,6 +330,13 @@
     document.getElementById("okBox").classList.add("hidden");
     document.getElementById("errBox").classList.remove("hidden");
   }
+
+  // Повтор отправки: возвращаемся к шагу с телефоном
+  document.getElementById("retryBtn").addEventListener("click", function(){
+    document.getElementById("errBox").classList.add("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+    nextBtn.disabled = !phoneComplete(answers.phone || "");
+  });
 
   render();
 })();
