@@ -1,270 +1,312 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Оклейка авто под ключ — с гарантией и без переплат</title>
-  <meta name="description" content="Оклейка автомобилей плёнкой под ключ. Оборудованный бокс, свой склад плёнок, гарантия на плёнку и работу."/>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-color: #f7f7f7;
-      --text-color: #333333;
-      --accent-color: #f26a5e;
-      --accent-dark: #e55757;
-      --text-light: #666666;
-      --blue-cta: #4a8fe7;
-      --icon-bg: #f26a5e;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Montserrat', Arial, sans-serif;
-      color: var(--text-color);
-      background-color: var(--bg-color);
-      line-height: 1.5;
-    }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Оклейка авто под ключ — без переплат</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-    /* ===== HERO ===== */
-    .hero { padding: 60px 0 40px; }
-    .hero-inner {
-      display: flex;
-      align-items: center;
-      gap: 40px;
-    }
-    .hero-content { flex: 1 1 55%; }
-    .hero-image {
-      flex: 1 1 45%;
-      text-align: center;
-    }
-    .hero-image img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 12px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.12);
-    }
-    .badge {
-      display: inline-block;
-      background-color: var(--accent-color);
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 15px;
-      margin-bottom: 24px;
-    }
-    h1 {
-      font-size: 40px;
-      line-height: 1.15;
-      margin-bottom: 20px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: #2f3235;
-    }
-    .intro {
-      font-size: 17px;
-      color: var(--text-light);
-      margin-bottom: 32px;
-      max-width: 520px;
-    }
-    .intro b { color: var(--text-color); }
+<!-- ================= ЯНДЕКС.МЕТРИКА ================= -->
+<script type="text/javascript">
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+  // Счётчик Яндекс.Метрики: 115000707
+  ym(115000707, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115000707" style="position:absolute; left:-9999px;" alt=""></div></noscript>
 
-    .features { display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px; }
-    .feature-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 16px;
-      color: var(--text-color);
-    }
-    .feature-item b { font-weight: 700; }
-    .feature-icon {
-      width: 42px; height: 42px;
-      border-radius: 10px;
-      background: var(--icon-bg);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .feature-icon svg { width: 22px; height: 22px; }
+<style>
+  :root{
+    --accent:#ff5a5f; --accent2:#ffe6e6; --blue:#3b82f6; --text:#222; --muted:#555;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Montserrat',sans-serif;color:var(--text);line-height:1.55;background:#fff}
+  .container{max-width:1140px;margin:0 auto;padding:0 20px}
 
-    .btn {
-      display: inline-block;
-      background-color: var(--accent-color);
-      color: #fff;
-      padding: 16px 32px;
-      border: none;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 16px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background .3s;
-      font-family: inherit;
-    }
-    .btn:hover { background-color: var(--accent-dark); }
+  /* ===== HERO ===== */
+  .hero{padding:56px 0 48px;position:relative;overflow:hidden;background:#fff}
+  .hero-grid{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+  .hero-left{flex:1 1 460px;min-width:300px;position:relative;z-index:2}
+  .hero-photo{flex:1 1 420px;min-width:280px;text-align:center}
+  .hero-photo img{max-width:100%;border-radius:16px;object-fit:cover}
+  .badge{display:inline-block;background:var(--accent);color:#fff;padding:10px 20px;border-radius:40px;font-weight:700;font-size:15px;margin-bottom:22px}
+  h1{font-size:40px;font-weight:800;text-transform:uppercase;line-height:1.15;margin-bottom:20px}
+  .intro{font-size:17px;color:var(--muted);margin-bottom:28px;max-width:520px}
+  .intro b{color:var(--text)}
+  .features{list-style:none;margin-bottom:32px}
+  .features li{display:flex;gap:14px;align-items:center;margin-bottom:14px;font-size:16px}
+  .f-ico{width:44px;height:44px;border-radius:12px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .btn{display:inline-block;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:16px 34px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s}
+  .btn:hover{background:#e6484d}
 
-    /* ===== CTA + форма ===== */
-    .cta {
-      background: linear-gradient(180deg, var(--blue-cta), #3a7bd5);
-      color: #fff;
-      padding: 60px 0;
-      text-align: center;
-    }
-    .cta h2 {
-      font-size: 32px;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-    .cta p { opacity: .95; margin-bottom: 32px; font-size: 17px; }
-    .calc-form {
-      display: flex;
-      flex-direction: column;
-      max-width: 480px;
-      margin: 0 auto;
-      gap: 14px;
-      text-align: left;
-    }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
-    .form-group label { font-weight: 600; font-size: 14px; }
-    .form-group input, .form-group select, .form-group textarea {
-      padding: 13px 14px;
-      border-radius: 8px;
-      border: none;
-      font-family: inherit;
-      font-size: 15px;
-    }
-    .calc-form .btn { margin-top: 8px; width: 100%; }
-    .form-note { font-size: 12px; opacity: .85; text-align: center; }
+  /* ===== CTA ===== */
+  .cta{background:var(--blue);color:#fff;padding:56px 0 64px;text-align:center}
+  .cta h2{font-size:30px;font-weight:800;text-transform:uppercase;margin-bottom:10px}
+  .cta p{opacity:.9;margin-bottom:30px}
+  .calc-form{max-width:520px;margin:0 auto;text-align:left;display:grid;gap:14px}
+  .calc-form label{font-size:14px;font-weight:600;display:block;margin-bottom:5px}
+  .calc-form input,.calc-form select{width:100%;padding:14px;border:none;border-radius:8px;font-family:inherit;font-size:16px}
+  .calc-form .btn{width:100%;margin-top:8px;font-size:18px}
+  .policy{font-size:12px;opacity:.75;text-align:center;margin-top:12px}
 
-    /* ===== Подвал ===== */
-    footer {
-      background: #2f3235;
-      color: #cfcfcf;
-      padding: 28px 0;
-      text-align: center;
-      font-size: 14px;
-    }
-    footer a { color: #fff; text-decoration: none; font-weight: 600; }
+  /* success */
+  #success{display:none;background:#e8f8ee;border:2px solid #2eb872;border-radius:14px;padding:28px;max-width:520px;margin:24px auto 0;text-align:center;color:#1d7a4a;font-weight:600}
+  #error{display:none;background:#fff4f4;border:2px solid var(--accent);border-radius:14px;padding:22px;max-width:520px;margin:24px auto 0;text-align:center}
 
-    /* ===== Адаптив ===== */
-    @media (max-width: 900px) {
-      .hero-inner { flex-direction: column; }
-      .hero-content { flex: none; }
-      h1 { font-size: 30px; }
-      .cta h2 { font-size: 24px; }
-      .hero-image { order: -1; max-width: 420px; margin: 0 auto; }
-    }
-  </style>
+  footer{padding:28px 0;text-align:center;color:var(--muted);font-size:14px}
+  footer a{color:var(--blue);text-decoration:none;font-weight:600}
+
+  @media(max-width:860px){
+    h1{font-size:30px}
+    .cta h2{font-size:24px}
+    .hero{padding:36px 0}
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz-card{max-width:640px;margin:0 auto;background:#fff;color:#222;border-radius:16px;overflow:hidden;text-align:left;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+  .quiz-progress{height:6px;background:#fdecec}
+  .quiz-bar{height:100%;width:14%;background:var(--accent);transition:width .3s}
+  .quiz-body{padding:30px 34px 10px;display:flex;gap:30px;align-items:flex-start}
+  .quiz-q{flex:1;font-size:26px;font-weight:700;line-height:1.25}
+  .quiz-answers{flex:1;display:grid;gap:12px}
+  .opt{display:flex;align-items:center;gap:12px;background:#f5f5f7;border:2px solid transparent;border-radius:10px;padding:14px 16px;font-size:16px;cursor:pointer;transition:border-color .15s, background .15s}
+  .opt:hover{background:#efefef}
+  .opt.sel{border-color:var(--accent);background:#fff}
+  .opt .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--accent);flex-shrink:0;position:relative}
+  .opt.sel .dot::after{content:"";position:absolute;inset:3px;background:var(--accent);border-radius:50%}
+  .quiz-answers input[type=text],.quiz-answers input[type=tel]{width:100%;padding:14px 16px;border:2px solid #e5e5e5;border-radius:10px;font-size:16px;font-family:inherit;outline:none}
+  .quiz-answers input:focus{border-color:var(--accent)}
+  .quiz-consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#555;margin-top:6px}
+  .quiz-consent input{width:18px;height:18px;accent-color:var(--accent);margin-top:2px;flex-shrink:0}
+  .quiz-footer{display:flex;justify-content:space-between;align-items:center;padding:20px 34px 26px}
+  .quiz-step{color:#999;font-size:14px}
+  .quiz-nav{display:flex;gap:12px}
+  .nav-back{background:#fff;border:1px solid #ddd;border-radius:10px;width:52px;height:52px;font-size:20px;cursor:pointer;color:#555;transition:background .15s}
+  .nav-back:hover{background:#f3f3f3}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  #success,#error{display:none;max-width:640px;margin:24px auto 0;background:#fff;color:#222;border-radius:14px;padding:26px;text-align:center;font-weight:600}
+  #success{border-top:4px solid #2ecc71}
+  #error{border-top:4px solid var(--accent)}
+  #error a{color:#2b6cf6}
+  @media(max-width:640px){
+    .quiz-body{flex-direction:column;gap:16px;padding:24px 20px 6px}
+    .quiz-q{font-size:21px}
+    .quiz-footer{padding:18px 20px 22px}
+  }
+</style>
 </head>
 <body>
 
-  <!-- ===== ПЕРВЫЙ ЭКРАН ===== -->
-  <header class="hero">
-    <div class="container hero-inner">
-      <div class="hero-content">
-        <span class="badge">Оклейка «под ключ» — без переплат посредникам</span>
-        <h1>Оклеим ваш авто под&nbsp;ключ с&nbsp;гарантией и&nbsp;без&nbsp;переплат</h1>
-        <p class="intro">
-          Я Павел, мы с коллегами делаем <b>любую оклейку автомобилей</b>.
-          Не завышаем стоимость — вы платите <b>только за плёнку и работу мастеров</b>.
-        </p>
-        <div class="features">
-          <div class="feature-item">
-            <span class="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-            </span>
-            <span><b>Оборудованный бокс</b> и мастера с опытом</span>
-          </div>
-          <div class="feature-item">
-            <span class="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V4h8v3M3 12h18"/></svg>
-            </span>
-            <span>Свой <b>склад плёнок</b> — без ожидания и наценки</span>
-          </div>
-          <div class="feature-item">
-            <span class="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-            </span>
-            <span><b>Гарантия</b> на плёнку и работу</span>
-          </div>
-        </div>
-        <a href="#calc" class="btn">Рассчитать стоимость</a>
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div class="hero-left">
+      <span class="badge">Оклейка «под ключ» — без переплат посредникам</span>
+      <h1>Оклеим ваш авто под&nbsp;ключ с&nbsp;гарантией и&nbsp;без переплат</h1>
+      <p class="intro">Я Дмитрий, мы с коллегами делаем <b>любую оклейку автомобилей</b>. Не завышаем стоимость — вы платите <b>только за плёнку и работу мастеров</b>.</p>
+      <ul class="features">
+        <li><span class="f-ico">🏠</span><span><b>Оборудованный бокс</b> и мастера с опытом</span></li>
+        <li><span class="f-ico">📦</span><span>Свой <b>склад плёнок</b> — без ожидания и наценки</span></li>
+        <li><span class="f-ico">🛡️</span><span><b>Гарантия</b> на плёнку и работу</span></li>
+      </ul>
+      <a href="#calc" class="btn">Рассчитать стоимость</a>
+    </div>
+    <div class="hero-photo">
+      <!-- Замените src на своё фото, например src="master.jpg" -->
+      <img src="https://placehold.co/520x560/f5f5f5/999999?text=Фото+мастера+и+авто" alt="Мастер и оклеенный автомобиль" width="520" height="560">
+    </div>
+  </div>
+</header>
+
+<!-- ============ CTA / ФОРМА ============ -->
+<section class="cta" id="calc">
+  <div class="container">
+    <h2>Не надо переплачивать — просто сравните цены</h2>
+    <p>Ответьте на 7 коротких вопросов — рассчитаем точную стоимость оклейки</p>
+
+    <div class="quiz-card" id="quiz">
+      <div class="quiz-progress"><div class="quiz-bar" id="quizBar"></div></div>
+
+      <div class="quiz-body">
+        <h3 class="quiz-q" id="quizTitle"></h3>
+        <div class="quiz-answers" id="quizAnswers"></div>
       </div>
-      <div class="hero-image">
-        <!-- Замените на своё фото: например <img src="master.jpg" alt="Мастер Павел"> -->
-        <img src="https://placehold.co/520x620/e8e8e8/555555?text=%D0%A4%D0%BE%D1%82%D0%BE%3A+%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80+%2B+%D0%B0%D0%B2%D1%82%D0%BE" alt="Мастер по оклейке авто">
+
+      <div class="quiz-footer">
+        <span class="quiz-step" id="quizStep">Шаг: 1/7</span>
+        <div class="quiz-nav">
+          <button class="nav-back" id="backBtn" aria-label="Назад">&larr;</button>
+          <button class="btn" id="nextBtn" disabled>Далее &rarr;</button>
+        </div>
       </div>
     </div>
-  </header>
 
-  <!-- ===== CTA И ФОРМА ===== -->
-  <section class="cta" id="calc">
-    <div class="container">
-      <h2>Не надо переплачивать, просто сравните цены</h2>
-      <p>Рассчитайте точную стоимость оклейки вашего автомобиля прямо сейчас</p>
-      <form class="calc-form" id="lead-form" action="https://forms.yandex.ru/u/YOUR_FORM_ID/" method="POST">
-        <div class="form-group">
-          <label for="name">Ваше имя</label>
-          <input type="text" id="name" name="name" placeholder="Как к вам обращаться" required/>
-        </div>
-        <div class="form-group">
-          <label for="phone">Телефон</label>
-          <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required/>
-        </div>
-        <div class="form-group">
-          <label for="car">Марка/модель авто</label>
-          <input type="text" id="car" name="car" placeholder="Например: Kia Rio" required/>
-        </div>
-        <div class="form-group">
-          <label for="type">Тип оклейки</label>
-          <select id="type" name="type">
-            <option value="full">Полная оклейка</option>
-            <option value="partial">Частичная оклейка</option>
-            <option value="vinyl">Виниловая плёнка</option>
-            <option value="ppf">Плёнка PPF (антигравий)</option>
-          </select>
-        </div>
-        <button type="submit" class="btn">Получить расчёт</button>
-        <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
-      </form>
-    </div>
-  </section>
+    <div id="success">✅ Заявка отправлена! Дмитрий свяжется с вами в ближайшее время.</div>
+    <div id="error">⚠️ Не получилось отправить автоматически. Напишите напрямую в <a id="maxLink" href="MAX_CHAT_LINK">MAX</a> или позвоните: <a href="tel:+7XXXXXXXXXX">+7 (XXX) XXX-XX-XX</a>.</div>
+  </div>
+</section>
 
-  <!-- ===== ПОДВАЛ ===== -->
-  <footer>
-    <div class="container">
-      <p>PRO Detailing · Оклейка авто плёнкой · <a href="tel:+79677465557">+7 (967) 746-55-57</a></p>
-    </div>
-  </footer>
+<footer>
+  <div class="container">© 2026 Оклейка авто в Краснодаре · <a href="https://t.me/username">Telegram</a> · <a href="MAX_CHAT_LINK">MAX</a></div>
+</footer>
 
-  <!-- Яндекс.Метрика -->
-  <script>
-    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-    m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+<script>
+/* ============================================================
+   НАСТРОЙКИ — впишите свои значения перед публикацией
+   ============================================================ */
+const MAX_BOT_TOKEN = "ВСТАВЬТЕ_ТОКЕН_БОТА";   // токен из business.max.ru (Чат-боты → Настройки)
+const MAX_USER_ID   = "ВАШ_USER_ID";           // ваш ID в MAX (куда бот пришлёт заявку)
+const METRIKA_ID = 115000707;
 
-    ym(XXXXXX, "init", {
-      clickmap: true,
-      trackLinks: true,
-      accurateTrackBounce: true,
-      webvisor: true
+/* ---- Вопросы квиза (7 шагов) ---- */
+const steps = [
+  { q: "Марка, модель и год выпуска автомобиля?", type: "input", placeholder: "Например: Kia Rio, 2021" },
+  { q: "Состояние автомобиля?", options: ["Новый из салона", "С пробегом", "Пока не знаю"] },
+  { q: "Что планируете оклеить?", options: ["Полная оклейка", "Зоны риска", "Отдельные части", "Пока не знаю"] },
+  { q: "Какой тип плёнки хотите?", options: ["Глянцевая прозрачная", "Матовая прозрачная", "Цветная", "Пока не знаю"] },
+  { q: "Какие сроки по оклейке?", options: ["Срочно", "До 7 дней", "До 14 дней", "До 30 дней", "До 60 дней", "Пока не знаю"] },
+  { q: "Где вам удобнее получить расчёт?", options: ["Max", "Telegram", "WhatsApp", "Перезвоните мне", "Пока не знаю"] },
+  { q: "Ваш номер телефона", type: "phone" }
+];
+
+const quiz = document.getElementById('quiz');
+const title = document.getElementById('quizTitle');
+const answersBox = document.getElementById('quizAnswers');
+const stepLabel = document.getElementById('quizStep');
+const bar = document.getElementById('quizBar');
+const nextBtn = document.getElementById('nextBtn');
+const backBtn = document.getElementById('backBtn');
+const okBox = document.getElementById('success');
+const errBox = document.getElementById('error');
+
+let step = 0;
+const answers = new Array(steps.length).fill("");
+
+function render(){
+  const s = steps[step];
+  title.innerHTML = s.q;
+  stepLabel.textContent = "Шаг: " + (step + 1) + "/7";
+  bar.style.width = ((step + 1) / steps.length * 100) + "%";
+  backBtn.style.visibility = step === 0 ? "hidden" : "visible";
+  nextBtn.textContent = step === steps.length - 1 ? "Отправить" : "Далее →";
+  nextBtn.disabled = true;
+
+  answersBox.innerHTML = "";
+
+  if (s.type === "input" || s.type === "phone"){
+    const inp = document.createElement("input");
+    inp.type = s.type === "phone" ? "tel" : "text";
+    inp.id = "quizInput";
+    inp.placeholder = s.placeholder || "+7 (___) ___-__-__";
+    inp.autocomplete = s.type === "phone" ? "tel" : "off";
+    inp.value = answers[step] || "";
+    answersBox.appendChild(inp);
+
+    if (s.type === "phone"){
+      const consent = document.createElement("label");
+      consent.className = "quiz-consent";
+      consent.innerHTML = '<input type="checkbox" id="consent"> ' +
+        'Я принимаю условия <a href="#" style="color:#2b6cf6">политики конфиденциальности</a> ' +
+        'и даю согласие на обработку моих персональных данных';
+      answersBox.appendChild(consent);
+      inp.addEventListener('input', validate);
+      consent.querySelector('#consent').addEventListener('change', validate);
+    } else {
+      inp.addEventListener('input', function(){ answers[step] = inp.value; validate(); });
+    }
+    if (inp.value) validate();
+    setTimeout(function(){ inp.focus(); }, 30);
+  } else {
+    s.options.forEach(function(opt){
+      const el = document.createElement("div");
+      el.className = "opt" + (answers[step] === opt ? " sel" : "");
+      el.innerHTML = '<span class="dot"></span><span>' + opt + '</span>';
+      el.addEventListener('click', function(){
+        answers[step] = opt;
+        answersBox.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
+        el.classList.add('sel');
+        validate();
+        setTimeout(next, 250);
+      });
+      answersBox.appendChild(el);
     });
-  </script>
-  <noscript><div><img src="https://mc.yandex.ru/watch/XXXXXX" style="position:absolute; left:-9999px;" alt=""/></div></noscript>
+    if (answers[step]) validate();
+  }
+}
 
-  <!-- Цель Метрики при отправке формы: замените XXXXXX на номер счётчика -->
-  <script>
-    document.getElementById('lead-form').addEventListener('submit', function () {
-      if (window.ym) { ym(XXXXXX, 'reachGoal', 'LEAD_FORM'); }
+function validate(){
+  const s = steps[step];
+  let ok = false;
+  if (s.type === "phone"){
+    const ph = document.getElementById('quizInput');
+    const cs = document.getElementById('consent');
+    ok = ph && ph.value.trim().replace(/\D/g,'').length >= 10 && cs && cs.checked;
+  } else if (s.type === "input"){
+    ok = (document.getElementById('quizInput').value.trim().length > 2);
+  } else {
+    ok = !!answers[step];
+  }
+  nextBtn.disabled = !ok;
+}
+
+function next(){
+  const s = steps[step];
+  if (s.type === "input" || s.type === "phone"){
+    answers[step] = document.getElementById('quizInput').value.trim();
+  }
+  if (step < steps.length - 1){
+    step++;
+    render();
+  } else {
+    submit();
+  }
+}
+
+nextBtn.addEventListener('click', next);
+backBtn.addEventListener('click', function(){ if (step > 0){ step--; render(); } });
+
+async function submit(){
+  nextBtn.disabled = true;
+  nextBtn.textContent = 'Отправляем...';
+
+  const text =
+    '🚗 НОВАЯ ЗАЯВКА — КВИЗ С ЛЕНДИНГА (оклейка авто)\n\n' +
+    '🚙 Авто: ' + (answers[0] || '—') + '\n' +
+    '🔖 Состояние: ' + (answers[1] || '—') + '\n' +
+    '🎬 Что оклеить: ' + (answers[2] || '—') + '\n' +
+    '🎞 Тип плёнки: ' + (answers[3] || '—') + '\n' +
+    '⏱ Сроки: ' + (answers[4] || '—') + '\n' +
+    '💬 Связь: ' + (answers[5] || '—') + '\n' +
+    '📞 Телефон: ' + (answers[6] || '—') + '\n' +
+    '🌐 Источник: GitHub Pages';
+
+  try{
+    // Официальный адрес API — platform-api2.max.ru.
+    // Токен передаётся в заголовке Authorization БЕЗ слова Bearer.
+    const resp = await fetch('https://platform-api2.max.ru/messages?user_id=' + MAX_USER_ID, {
+      method: 'POST',
+      headers: {
+        'Authorization': MAX_BOT_TOKEN,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ text: text })
     });
-  </script>
 
+    if(!resp.ok) throw new Error('HTTP ' + resp.status);
+
+    if (typeof ym !== 'undefined'){ ym(METRIKA_ID, 'reachGoal', 'LEAD_FORM'); }
+    quiz.style.display = 'none';
+    okBox.style.display = 'block';
+  }catch(err){
+    // Fallback: если браузер заблокировал прямой запрос (CORS) — показываем резервный контакт
+    errBox.style.display = 'block';
+    quiz.style.display = 'none';
+    if (typeof ym !== 'undefined'){ ym(METRIKA_ID, 'reachGoal', 'LEAD_FALLBACK'); }
+  }
+}
+
+render();
+</script>
 </body>
 </html>
