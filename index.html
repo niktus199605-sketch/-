@@ -3,343 +3,316 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Оклейка авто плёнкой — Краснодар</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 100%; min-height: 100%; }
-  body {
-    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    background: #111;
-    color: #fff;
-    min-height: 100vh;
-    position: relative;
-  }
-  /* Фон на всю страницу без белых полей */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: url("master.jpg") center/cover no-repeat;
-    z-index: 0;
-  }
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.62);
-    z-index: 0;
-  }
-  .wrap {
-    position: relative;
-    z-index: 1;
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 28px 18px 48px;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  h1 { font-size: 26px; line-height: 1.25; margin-bottom: 8px; }
-  .sub { color: #d9d9d9; font-size: 15px; margin-bottom: 24px; }
-  .progress {
-    height: 5px; border-radius: 3px; background: rgba(255,255,255,0.18);
-    margin-bottom: 22px; overflow: hidden;
-  }
-  .progress-bar { height: 100%; width: 0%; background: #ff5c2b; border-radius: 3px; transition: width .3s; }
-  .step-title { font-size: 20px; font-weight: 700; margin-bottom: 18px; }
-  .options { display: flex; flex-direction: column; gap: 12px; }
-  .opt {
-    background: rgba(255,255,255,0.10);
-    border: 2px solid rgba(255,255,255,0.22);
-    border-radius: 14px;
-    padding: 16px 18px;
-    font-size: 17px;
-    color: #fff;
-    text-align: left;
-    cursor: pointer;
-    transition: border-color .15s, background .15s;
-  }
-  .opt:active, .opt:hover { border-color: #ff5c2b; background: rgba(255,92,43,0.15); }
-  input[type="text"], input[type="tel"] {
-    width: 100%;
-    background: rgba(255,255,255,0.12);
-    border: 2px solid rgba(255,255,255,0.25);
-    border-radius: 12px;
-    padding: 16px 16px;
-    font-size: 18px;
-    color: #fff;
-    outline: none;
-  }
-  input::placeholder { color: #bcbcbc; }
-  input:focus { border-color: #ff5c2b; }
-  .btn {
-    margin-top: 22px;
-    width: 100%;
-    background: #ff5c2b;
-    color: #fff;
-    border: none;
-    border-radius: 14px;
-    padding: 18px;
-    font-size: 18px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .btn:disabled { opacity: .45; cursor: default; }
-  .back { background: none; border: none; color: #cfcfcf; font-size: 15px; margin-top: 14px; cursor: pointer; }
-  .hidden { display: none; }
-  #okBox, #errBox {
-    background: rgba(255,255,255,0.10);
-    border: 2px solid rgba(255,255,255,0.25);
-    border-radius: 16px;
-    padding: 26px 22px;
-    text-align: center;
-  }
-  #okBox h2 { font-size: 22px; margin-bottom: 10px; }
-  #errBox { border-color: #ff5c2b; }
-  .foot { margin-top: auto; padding-top: 30px; font-size: 13px; color: #bdbdbd; text-align: center; }
-</style>
+<title>Оклейка авто пленкой в Краснодаре — под ключ с гарантией</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-<!-- Yandex.Metrika -->
+<!-- Счетчик Яндекс.Метрики -->
 <script type="text/javascript">
-  (function(m,e,t,r,i,k,a){
-    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-    m[i].l=1*new Date();
-    for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
-    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-  })(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
-
-  /* ============================================================
-     ЗАМЕНИТЕ ЗДЕСЬ ДВА ЗНАЧЕНИЯ:
-     1) METRIKA_ID — номер вашего счётчика Метрики (только цифры)
-     2) ALBATO_WEBHOOK — полный адрес вебхука из Albato
-        (Подключения -> "Заявки с лендинга" -> скопируйте ссылку целиком)
-     ============================================================ */
-  window.METRIKA_ID = 115000707; // ← ЗАМЕНИТЕ на номер счётчика
-  window.ALBATO_WEBHOOK = "https://h.albato.ru/wh/38/1lf1sr8/onu2a4Tt5sYUNnck3T166ZdwpN2Y_UHyQYj6xwzlLWg/"; // ← ЗАМЕНИТЕ на ссылку вебхука
-
-  // Цели Метрики (идентификаторы совпадают с целями в Метрике)
-  function quizStart()  { if (typeof ym !== "undefined") ym(window.METRIKA_ID, "reachGoal", "step1_done"); }
-  function quizTerm()   { if (typeof ym !== "undefined") ym(window.METRIKA_ID, "reachGoal", "step2_done"); }
-  function leadSent()   { if (typeof ym !== "undefined") ym(window.METRIKA_ID, "reachGoal", "lead_sent"); }
+ (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+ m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+ (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+ ym(115000707, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/115000707" style="position:absolute; left:-9999px;" alt=""></div></noscript>
-<!-- /Yandex.Metrika -->
+<!-- /Yandex.Метрика counter -->
+
+<style>
+ :root{--accent:#f0403c;--blue:#2b6cf6;--dark:#1c2530}
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{font-family:'Montserrat',Arial,sans-serif;color:#333;background:#fff;line-height:1.5}
+ .container{max-width:1140px;margin:0 auto;padding:0 20px}
+
+ /* ===== HERO ===== */
+ .hero{background:linear-gradient(90deg,#fff 55%,#f2f2f2 100%);padding:60px 0}
+ .hero-grid{display:flex;gap:40px;align-items:center}
+ .hero-left{flex:1.1}
+ .badge{display:inline-block;background:#fdecec;color:var(--accent);font-weight:700;padding:10px 20px;border-radius:50px;font-size:15px;margin-bottom:22px}
+ h1{font-size:38px;font-weight:800;text-transform:uppercase;line-height:1.15;margin-bottom:18px}
+ .intro{font-size:17px;color:#555;margin-bottom:28px;max-width:520px}
+ .features{list-style:none;margin-bottom:34px}
+ .features li{display:flex;gap:14px;align-items:center;margin-bottom:16px;font-size:16px}
+ .f-ico{width:46px;height:46px;border-radius:12px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+ .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:17px;padding:16px 36px;border:none;border-radius:12px;cursor:pointer;text-decoration:none;transition:background .2s;font-family:inherit}
+ .btn:hover{background:#d93a36}
+ .hero-right{flex:1;text-align:center}
+ .hero-right img{max-width:100%;border-radius:14px}
+
+ /* ===== CTA + QUIZ ===== */
+ .cta{background:var(--blue);color:#fff;padding:60px 0 70px;text-align:center}
+ .cta h2{font-size:32px;font-weight:800;text-transform:uppercase;margin-bottom:10px}
+ .cta .sub{opacity:.95;margin-bottom:34px;font-size:17px}
+ .quiz-card{max-width:640px;margin:0 auto;background:#fff;color:#222;border-radius:16px;overflow:hidden;text-align:left;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+ .quiz-progress{height:6px;background:#fdecec}
+ .quiz-bar{height:100%;width:14%;background:var(--accent);transition:width .3s}
+ .quiz-body{padding:30px 34px 10px;display:flex;gap:30px;align-items:flex-start;min-height:260px}
+ .quiz-q{flex:1;font-size:26px;font-weight:700;line-height:1.25}
+ .quiz-answers{flex:1;display:grid;gap:12px}
+ .opt{display:flex;align-items:center;gap:12px;background:#f5f5f7;border:2px solid transparent;border-radius:10px;padding:14px 16px;font-size:16px;cursor:pointer;transition:border-color .15s,background .15s}
+ .opt:hover{background:#efefef}
+ .opt.sel{border-color:var(--accent);background:#fff}
+ .opt .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--accent);flex-shrink:0;position:relative}
+ .opt.sel .dot::after{content:"";position:absolute;inset:3px;background:var(--accent);border-radius:50%}
+ .quiz-answers input[type=text],.quiz-answers input[type=tel]{width:100%;padding:14px 16px;border:2px solid #e5e5e5;border-radius:10px;font-size:16px;font-family:inherit;outline:none}
+ .quiz-answers input:focus{border-color:var(--accent)}
+ .quiz-consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#555;margin-top:6px}
+ .quiz-consent input{width:18px;height:18px;accent-color:var(--accent);margin-top:2px;flex-shrink:0}
+ .quiz-footer{display:flex;justify-content:space-between;align-items:center;padding:20px 34px 26px}
+ .quiz-step{color:#999;font-size:14px}
+ .quiz-nav{display:flex;gap:12px}
+ .nav-back{background:#fff;border:1px solid #ddd;border-radius:10px;width:52px;height:52px;font-size:20px;cursor:pointer;color:#555;transition:background .15s}
+ .nav-back:hover{background:#f3f3f3}
+ .nav-next{background:var(--accent);border:none;border-radius:10px;color:#fff;font-weight:700;font-size:16px;padding:0 30px;height:52px;cursor:pointer;transition:background .15s;font-family:inherit}
+ .nav-next:hover{background:#d93a36}
+ .nav-next:disabled{opacity:.45;cursor:not-allowed}
+ #success,#error{display:none;max-width:640px;margin:24px auto 0;background:#fff;color:#222;border-radius:14px;padding:26px;text-align:center;font-weight:600}
+ #success{border-top:4px solid #2ecc71}
+ #error{border-top:4px solid var(--accent)}
+ #error a{color:#2b6cf6}
+
+ footer{padding:30px 0;text-align:center;color:#777;font-size:14px}
+
+ @media(max-width:860px){
+ h1{font-size:29px}
+ .cta h2{font-size:23px}
+ .hero{padding:36px 0}
+ .hero-grid{flex-direction:column}
+ .hero-right{order:-1}
+ .hero-right img{max-height:320px;object-fit:cover}
+ }
+ @media(max-width:640px){
+ .quiz-body{flex-direction:column;gap:16px;padding:24px 20px 6px;min-height:0}
+ .quiz-q{font-size:21px}
+ .quiz-footer{padding:18px 20px 22px}
+ }
+</style>
 </head>
 <body>
-<div class="wrap">
 
-  <div id="quiz">
-    <h1>Оклейка авто плёнкой в Краснодаре</h1>
-    <div class="sub">Ответьте на 5 вопросов — пришлём расчёт стоимости в мессенджер</div>
-    <div class="progress"><div class="progress-bar" id="bar"></div></div>
+<!-- ============ HERO ============ -->
+<header class="hero">
+ <div class="container hero-grid">
+ <div class="hero-left">
+ <span class="badge">Оклейка «под ключ» — без переплат посредникам</span>
+ <h1>Оклеим ваш автомобиль под&nbsp;ключ с&nbsp;гарантией и&nbsp;без переплат</h1>
+ <p class="intro">Я Дмитрий, мы с коллегами делаем <b>любую оклейку автомобилей</b>. Не завышаем стоимость — вы платите <b>только за пленку и работу мастеров</b>.</p>
+ <ul class="features">
+ <li><span class="f-ico">🏠</span><span><b>Оборудованный бокс</b> и мастера с опытом</span></li>
+ <li><span class="f-ico">📦</span><span>Свой <b>склад плёнок</b> — без ожидания и наценок</span></li>
+ <li><span class="f-ico">🛡️</span><span><b>Гарантия</b> на пленку и работу</span></li>
+ </ul>
+ <a href="#calc" class="btn">Рассчитать стоимость</a>
+ </div>
+ <div class="hero-right">
+ <img src="master.jpg" alt="Мастер Дмитрий и оклеенный автомобиль"
+ onerror="this.onerror=null;this.src='https://placehold.co/520x560/f5f5f5/999999?text=Фото+мастера+и+авто'">
+ </div>
+ </div>
+</header>
 
-    <div id="qbox">
-      <div class="step-title" id="qtitle"></div>
-      <div id="qbody"></div>
-      <button class="btn" id="nextBtn" disabled>Далее</button>
-      <button class="back hidden" id="backBtn">&larr; Назад</button>
-    </div>
-  </div>
+<!-- ============ ТЕСТ ============ -->
+<section class="cta" id="calc">
+ <div class="container">
+ <h2>Не надо переплачивать — просто сравните цены</h2>
+ <p class="sub">Ответьте на 7 коротких вопросов — и мы рассчитаем точную стоимость оклейки</p>
 
-  <div id="okBox" class="hidden">
-    <h2>Заявка отправлена!</h2>
-    <p>Мы получили ваши ответы и пришлём расчёт в выбранный мессенджер в течение рабочего дня.</p>
-  </div>
+ <div class="quiz-card" id="quiz">
+ <div class="quiz-progress"><div class="quiz-bar" id="quizBar"></div></div>
+ <div class="quiz-body">
+ <div class="quiz-q" id="quizTitle"></div>
+ <div class="quiz-answers" id="quizAnswers"></div>
+ </div>
+ <div class="quiz-footer">
+ <span class="quiz-step" id="quizStep"></span>
+ <div class="quiz-nav">
+ <button class="nav-back" id="backBtn" type="button">←</button>
+ <button class="nav-next" id="nextBtn" type="button">Далее →</button>
+ </div>
+ </div>
+ </div>
 
-  <div id="errBox" class="hidden">
-    <h2>Не удалось отправить</h2>
-    <p>Проверьте интернет и попробуйте ещё раз. Если не выходит — позвоните нам, поможем оформить заявку.</p>
-    <button class="btn" id="retryBtn">Попробовать ещё раз</button>
-  </div>
+ <div id="success">✅ Заявка отправлена! Дмитрий свяжется с вами в ближайшее время.</div>
+ <div id="error">⚠️ Не удалось отправить автоматически.<br>Позвоните: <a href="tel:+79397869918" style="color:#2b6cf6;font-weight:700">+7 (939) 786-99-18</a> или напишите в MAX</div>
+ </div>
+</section>
 
-  <div class="foot">Оклейка авто плёнкой · Краснодар · Работаем ежедневно</div>
-</div>
+<footer>© 2026 Оклейка авто в Краснодаре · <a href="tel:+79397869918">+7 (939) 786-99-18</a></footer>
 
 <script>
-(function(){
-  // ================= ВОПРОСЫ КВИЗА =================
-  var QUESTIONS = [
-    { key: "service", title: "Какая услуга вас интересует?", type: "options",
-      options: ["Полная оклейка кузова", "Оклейка отдельных деталей", "Защита от сколов (антигравий)", "Пока не знаю — нужна консультация"] },
-    { key: "term", title: "Когда планируете оклеить авто?", type: "options",
-      options: ["В течение 3 дней", "В течение 7 дней", "В течение месяца", "Пока присматриваюсь"] },
-    { key: "car", title: "Марка и модель авто", type: "text", placeholder: "Например: Kia Rio 2021" },
-    { key: "film", title: "Какая плёнка интересна?", type: "options",
-      options: ["Глянцевая", "Матовая", "Под карбон", "Нужен совет мастера"] },
-    { key: "messenger", title: "Куда прислать расчёт?", type: "options",
-      options: ["MAX", "WhatsApp", "Telegram", "Позвоните мне"] },
-    { key: "phone", title: "Ваш номер телефона", type: "phone" }
-  ];
+/* ============================================================
+ НАСТРОЙКИ
+ ============================================================ */
+const ALBATO_WEBHOOK = "https://h.albato.ru/wh/38/1lf1sr8/onu2a4Tt5sYUNnck3T166ZdwpN2Y_UHyQYj6xwzlLWg/";
+const METRIKA_ID = 115000707;
 
-  var answers = {};
-  var step = 0;
-  var lastRes = null;
+/* ---- Вопросы квиза (7 шагов) ---- */
+const steps = [
+ { q: "Марка, модель и год выпуска автомобиля?", type: "input", placeholder: "Например: Kia Rio, 2021" },
+ { q: "Состояние автомобиля?", options: ["Новый из салона", "С пробегом", "Пока не знаю"] },
+ { q: "Что планируете оклеить?", options: ["Полная оклейка", "Зоны риска", "Отдельные части", "Пока не знаю"] },
+ { q: "Какой тип плёнки хотите?", options: ["Глянцевая прозрачная", "Матовая прозрачная", "Цветная", "Пока не знаю"] },
+ { q: "Какие сроки по оклейке?", options: ["Срочно", "До 7 дней", "До 14 дней", "До 30 дней", "До 60 дней", "Пока не знаю"] },
+ { q: "Где вам удобнее получить расчёт?", options: ["Max", "Telegram", "WhatsApp", "Перезвоните мне", "Пока не знаю"] },
+ { q: "Ваш номер телефона", type: "phone" }
+];
 
-  var qtitle = document.getElementById("qtitle");
-  var qbody  = document.getElementById("qbody");
-  var nextBtn = document.getElementById("nextBtn");
-  var backBtn = document.getElementById("backBtn");
-  var bar = document.getElementById("bar");
+const quiz = document.getElementById('quiz');
+const title = document.getElementById('quizTitle');
+const answersBox = document.getElementById('quizAnswers');
+const stepLabel = document.getElementById('quizStep');
+const bar = document.getElementById('quizBar');
+const nextBtn = document.getElementById('nextBtn');
+const backBtn = document.getElementById('backBtn');
+const okBox = document.getElementById('success');
+const errBox = document.getElementById('error');
 
-  function digitsOnly(s){ return s.replace(/\D/g, ""); }
+let step = 0;
+const answers = new Array(steps.length).fill("");
 
-  // Маска телефона: +7 уже в поле, форматируем на лету
-  function phoneMask(value, focused){
-    var d = digitsOnly(value);
-    // 8 в начале -> 7
-    if (d.charAt(0) === "8") d = "7" + d.slice(1);
-    if (d.charAt(0) !== "7") d = "7" + d;
-    d = d.slice(0, 11); // 7 + 10 цифр
-    var rest = d.slice(1);
-    var out = "+7";
-    if (rest.length > 0) out += " (" + rest.slice(0,3);
-    if (rest.length >= 3) out += ")";
-    if (rest.length > 3) out += " " + rest.slice(3,6);
-    if (rest.length > 6) out += "-" + rest.slice(6,8);
-    if (rest.length > 8) out += "-" + rest.slice(8,10);
-    return out;
-  }
-  function phoneComplete(value){ return digitsOnly(value).length === 11; }
+/* ---- Маска телефона: +7 подставляется сам, 8 заменяется на 7 ---- */
+function formatPhone(raw){
+ let d = (raw || '').replace(/\D/g,'');
+ if (d[0] === '8') d = '7' + d.slice(1);
+ else if (d[0] && d[0] !== '7') d = '7' + d;
+ if (d[0] !== '7') d = '7' + d;
+ d = d.slice(0, 11);
+ if (d.length <= 1) return '+7';
+ let out = '+7 (' + d.slice(1,4);
+ if (d.length >= 4) out += ')';
+ if (d.length > 4) out += ' ' + d.slice(4,7);
+ if (d.length > 7) out += '-' + d.slice(7,9);
+ if (d.length > 9) out += '-' + d.slice(9,11);
+ return out;
+}
 
-  function render(){
-    lastRes = null;
-    var q = QUESTIONS[step];
-    qtitle.textContent = q.title;
-    qbody.innerHTML = "";
-    backBtn.classList.toggle("hidden", step === 0);
-    bar.style.width = Math.round(step / QUESTIONS.length * 100) + "%";
+function render(){
+ const s = steps[step];
+ title.innerHTML = s.q;
+ stepLabel.textContent = "Шаг: " + (step + 1) + "/7";
+ bar.style.width = ((step + 1) / steps.length * 100) + "%";
+ backBtn.style.visibility = step === 0 ? "hidden" : "visible";
+ nextBtn.textContent = step === steps.length - 1 ? "Отправить" : "Далее →";
+ nextBtn.disabled = true;
+ answersBox.innerHTML = "";
 
-    if (q.type === "options") {
-      var box = document.createElement("div");
-      box.className = "options";
-      q.options.forEach(function(opt){
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "opt";
-        b.textContent = opt;
-        b.addEventListener("click", function(){
-          answers[q.key] = opt;
-          // Цели по шагам
-          if (q.key === "service") quizStart();
-          if (q.key === "term")    quizTerm();
-          next();
-        });
-        box.appendChild(b);
-      });
-      qbody.appendChild(box);
-      nextBtn.classList.add("hidden");
-    }
+ if (s.type === "input" || s.type === "phone"){
+ const inp = document.createElement("input");
+ inp.type = s.type === "phone" ? "tel" : "text";
+ inp.id = "quizInput";
+ inp.placeholder = s.placeholder || "+7 (___) ___-__-__";
+ inp.autocomplete = s.type === "phone" ? "tel" : "off";
+ inp.value = s.type === "phone" ? "+7" : (answers[step] || "");
+ answersBox.appendChild(inp);
 
-    if (q.type === "text") {
-      var inp = document.createElement("input");
-      inp.type = "text";
-      inp.placeholder = q.placeholder || "";
-      inp.value = answers[q.key] || "";
-      inp.addEventListener("input", function(){
-        answers[q.key] = inp.value;
-        nextBtn.disabled = inp.value.trim().length < 2;
-      });
-      qbody.appendChild(inp);
-      nextBtn.disabled = (inp.value.trim().length < 2);
-      nextBtn.classList.remove("hidden");
-      setTimeout(function(){ inp.focus(); }, 50);
-    }
+ if (s.type === "phone"){
+ const consent = document.createElement("label");
+ consent.className = "quiz-consent";
+ consent.innerHTML = '<input type="checkbox" id="consent"> ' +
+ 'Я принимаю условия <a href="#" style="color:#2b6cf6">политики конфиденциальности</a> ' +
+ 'и даю согласие на обработку моих персональных данных';
+ answersBox.appendChild(consent);
+ inp.addEventListener('input', function(){
+ const f = formatPhone(inp.value);
+ inp.value = f;
+ answers[step] = f;
+ validate();
+ });
+ inp.addEventListener('focus', function(){
+ if (inp.value.replace(/\D/g,'').length === 0){ inp.value = '+7'; }
+ });
+ consent.querySelector('#consent').addEventListener('change', validate);
+ } else {
+ inp.addEventListener('input', function(){ answers[step] = inp.value; validate(); });
+ }
+ if (inp.value) validate();
+ setTimeout(function(){ inp.focus(); }, 30);
+ } else {
+ s.options.forEach(function(opt){
+ const el = document.createElement("div");
+ el.className = "opt" + (answers[step] === opt ? " sel" : "");
+ el.innerHTML = '<span class="dot"></span><span>' + opt + '</span>';
+ el.addEventListener("click", function(){
+ answers[step] = opt;
+ answersBox.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
+ el.classList.add('sel');
+ validate();
+ setTimeout(next, 250);
+ });
+ answersBox.appendChild(el);
+ });
+ if (answers[step]) validate();
+ }
+}
 
-    if (q.type === "phone") {
-      var tel = document.createElement("input");
-      tel.type = "tel";
-      tel.placeholder = "+7 (___) ___-__-__";
-      tel.value = phoneMask(answers[q.key] || "+7", true);
-      tel.addEventListener("focus", function(){
-        if (digitsOnly(tel.value).length === 1) { /* +7 уже стоит */ }
-      });
-      tel.addEventListener("input", function(){
-        var pos = tel.value.length;
-        tel.value = phoneMask(tel.value, true);
-        tel.setSelectionRange(tel.value.length, tel.value.length);
-        answers[q.key] = tel.value;
-        nextBtn.disabled = !phoneComplete(tel.value);
-      });
-      qbody.appendChild(tel);
-      nextBtn.disabled = !phoneComplete(tel.value);
-      nextBtn.classList.remove("hidden");
-      setTimeout(function(){ tel.focus(); tel.setSelectionRange(tel.value.length, tel.value.length); }, 50);
-    }
-  }
+function validate(){
+ const s = steps[step];
+ let ok = false;
+ if (s.type === "phone"){
+ const ph = document.getElementById('quizInput');
+ const cs = document.getElementById('consent');
+ ok = ph && ph.value.replace(/\D/g,'').length === 11 && cs && cs.checked;
+ } else if (s.type === "input"){
+ ok = (document.getElementById('quizInput').value.trim().length > 2);
+ } else {
+ ok = !!answers[step];
+ }
+ nextBtn.disabled = !ok;
+}
 
-  function next(){
-    if (step < QUESTIONS.length - 1) { step++; render(); }
-    else { submit(); }
-  }
+function next(){
+ const s = steps[step];
+ if (s.type === "input" || s.type === "phone"){
+ answers[step] = document.getElementById('quizInput').value.trim();
+ }
+ /* Цели Метрики по шагам */
+ if (step === 0 && typeof ym !== "undefined") ym(METRIKA_ID, "reachGoal", "step1_done");
+ if (step === 1 && typeof ym !== "undefined") ym(METRIKA_ID, "reachGoal", "step2_done");
 
-  nextBtn.addEventListener("click", next);
-  backBtn.addEventListener("click", function(){ if (step > 0) { step--; render(); } });
+ if (step < steps.length - 1){
+ step++;
+ render();
+ } else {
+ submit();
+ }
+}
 
-  // ================= ОТПРАВКА В ALBATO =================
-  function submit(){
-    nextBtn.disabled = true;
-    var payload = {
-      service: answers.service || "",
-      term: answers.term || "",
-      car: answers.car || "",
-      film: answers.film || "",
-      messenger: answers.messenger || "",
-      phone: answers.phone || "",
-      state: "new",
-      ts: new Date().toISOString()
-    };
-    var qs = Object.keys(payload).map(function(k){
-      return k + "=" + encodeURIComponent(payload[k]);
-    }).join("&");
-    var url = window.ALBATO_WEBHOOK + "?" + qs;
+nextBtn.addEventListener('click', next);
+backBtn.addEventListener('click', function(){
+ if (step > 0){ step--; render(); }
+});
 
-    var done = function(){ if (!lastRes) { lastRes = "ok"; leadSent(); showOk(); } };
-    var fail = function(){ if (!lastRes) { lastRes = "err"; showErr(); } };
+/* ---- Отправка в MAX ---- */
+function submit(){
+ const params = {
+ car: answers[0] || "",
+ state: answers[1] || "",
+ service: answers[2] || "",
+ film: answers[3] || "",
+ term: answers[4] || "",
+ messenger: answers[5] || "",
+ phone: answers[6] || ""
+ };
+ const qs = Object.keys(params).map(function(k){
+ return k + "=" + encodeURIComponent(params[k]);
+ }).join("&");
+ const url = ALBATO_WEBHOOK + "?" + qs + "&ts=" + Date.now();
 
-    // Основной канал: fetch
-    if (typeof fetch === "function") {
-      fetch(url, { mode: "no-cors" }).then(done).catch(function(){
-        imageFallback(url, done, fail);
-      });
-      // Страховка по таймеру: если fetch завис — уходим в запасной канал
-      setTimeout(function(){ if (!lastRes) imageFallback(url, done, fail); }, 3500);
-    } else {
-      imageFallback(url, done, fail);
-    }
-  }
+ // Отправка GET-запросом (данные в адресе) — браузер не блокирует такие запросы
+ new Image().src = url;
 
-  // Запасной канал: GET через картинку (браузер не блокирует)
-  function imageFallback(url, done, fail){
-    try {
-      var img = new Image();
-      img.onload = done;
-      img.onerror = done; // даже при ошибке загрузки картинки запрос уходит
-      img.src = url;
-      setTimeout(done, 2500);
-    } catch(e) { fail(); }
-  }
+ quiz.style.display = "none";
+ okBox.style.display = "block";
+ if (typeof ym !== "undefined") ym(METRIKA_ID, "reachGoal", "lead_sent");
+}
 
-  function showOk(){
-    document.getElementById("quiz").classList.add("hidden");
-    document.getElementById("errBox").classList.add("hidden");
-    document.getElementById("okBox").classList.remove("hidden");
-    bar.style.width = "100%";
-  }
-  function showErr(){
-    document.getElementById("quiz").classList.add("hidden");
-    document.getElementById("okBox").classList.add("hidden");
-    document.getElementById("errBox").classList.remove("hidden");
-  }
+function showError(){
+ quiz.style.display = "none";
+ errBox.style.display = "block";
+ if (typeof ym !== "undefined") ym(METRIKA_ID, "reachGoal", "LEAD_FALLBACK");
+}
 
-  // Повтор отправки: возвращаемся к шагу с телефоном
-  document.getElementById("retryBtn").addEventListener("click", function(){
-    document.getElementById("errBox").classList.add("hidden");
-    document.getElementById("quiz").classList.remove("hidden");
-    nextBtn.disabled = !phoneComplete(answers.phone || "");
-  });
-
-  render();
-})();
+render();
 </script>
 </body>
 </html>
