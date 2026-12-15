@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Оклейка авто под ключ — с гарантией и без переплат</title>
+  <meta name="description" content="Оклейка автомобилей плёнкой под ключ. Оборудованный бокс, свой склад плёнок, гарантия на плёнку и работу."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f7f7f7;
+      --text-color: #333333;
+      --accent-color: #f26a5e;
+      --accent-dark: #e55757;
+      --text-light: #666666;
+      --blue-cta: #4a8fe7;
+      --icon-bg: #f26a5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      color: var(--text-color);
+      background-color: var(--bg-color);
+      line-height: 1.5;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* ===== HERO ===== */
+    .hero { padding: 60px 0 40px; }
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+    .hero-content { flex: 1 1 55%; }
+    .hero-image {
+      flex: 1 1 45%;
+      text-align: center;
+    }
+    .hero-image img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+    }
+    .badge {
+      display: inline-block;
+      background-color: var(--accent-color);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 40px;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #2f3235;
+    }
+    .intro {
+      font-size: 17px;
+      color: var(--text-light);
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+    .intro b { color: var(--text-color); }
+
+    .features { display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px; }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 16px;
+      color: var(--text-color);
+    }
+    .feature-item b { font-weight: 700; }
+    .feature-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: var(--icon-bg);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .feature-icon svg { width: 22px; height: 22px; }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent-color);
+      color: #fff;
+      padding: 16px 32px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .3s;
+      font-family: inherit;
+    }
+    .btn:hover { background-color: var(--accent-dark); }
+
+    /* ===== CTA + форма ===== */
+    .cta {
+      background: linear-gradient(180deg, var(--blue-cta), #3a7bd5);
+      color: #fff;
+      padding: 60px 0;
+      text-align: center;
+    }
+    .cta h2 {
+      font-size: 32px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .cta p { opacity: .95; margin-bottom: 32px; font-size: 17px; }
+    .calc-form {
+      display: flex;
+      flex-direction: column;
+      max-width: 480px;
+      margin: 0 auto;
+      gap: 14px;
+      text-align: left;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-weight: 600; font-size: 14px; }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 13px 14px;
+      border-radius: 8px;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+    }
+    .calc-form .btn { margin-top: 8px; width: 100%; }
+    .form-note { font-size: 12px; opacity: .85; text-align: center; }
+
+    /* ===== Подвал ===== */
+    footer {
+      background: #2f3235;
+      color: #cfcfcf;
+      padding: 28px 0;
+      text-align: center;
+      font-size: 14px;
+    }
+    footer a { color: #fff; text-decoration: none; font-weight: 600; }
+
+    /* ===== Адаптив ===== */
+    @media (max-width: 900px) {
+      .hero-inner { flex-direction: column; }
+      .hero-content { flex: none; }
+      h1 { font-size: 30px; }
+      .cta h2 { font-size: 24px; }
+      .hero-image { order: -1; max-width: 420px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== ПЕРВЫЙ ЭКРАН ===== -->
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <span class="badge">Оклейка «под ключ» — без переплат посредникам</span>
+        <h1>Оклеим ваш авто под&nbsp;ключ с&nbsp;гарантией и&nbsp;без&nbsp;переплат</h1>
+        <p class="intro">
+          Я Павел, мы с коллегами делаем <b>любую оклейку автомобилей</b>.
+          Не завышаем стоимость — вы платите <b>только за плёнку и работу мастеров</b>.
+        </p>
+        <div class="features">
+          <div class="feature-item">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+            </span>
+            <span><b>Оборудованный бокс</b> и мастера с опытом</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V4h8v3M3 12h18"/></svg>
+            </span>
+            <span>Свой <b>склад плёнок</b> — без ожидания и наценки</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <span><b>Гарантия</b> на плёнку и работу</span>
+          </div>
+        </div>
+        <a href="#calc" class="btn">Рассчитать стоимость</a>
+      </div>
+      <div class="hero-image">
+        <!-- Замените на своё фото: например <img src="master.jpg" alt="Мастер Павел"> -->
+        <img src="https://placehold.co/520x620/e8e8e8/555555?text=%D0%A4%D0%BE%D1%82%D0%BE%3A+%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80+%2B+%D0%B0%D0%B2%D1%82%D0%BE" alt="Мастер по оклейке авто">
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== CTA И ФОРМА ===== -->
+  <section class="cta" id="calc">
+    <div class="container">
+      <h2>Не надо переплачивать, просто сравните цены</h2>
+      <p>Рассчитайте точную стоимость оклейки вашего автомобиля прямо сейчас</p>
+      <form class="calc-form" id="lead-form" action="https://forms.yandex.ru/u/YOUR_FORM_ID/" method="POST">
+        <div class="form-group">
+          <label for="name">Ваше имя</label>
+          <input type="text" id="name" name="name" placeholder="Как к вам обращаться" required/>
+        </div>
+        <div class="form-group">
+          <label for="phone">Телефон</label>
+          <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required/>
+        </div>
+        <div class="form-group">
+          <label for="car">Марка/модель авто</label>
+          <input type="text" id="car" name="car" placeholder="Например: Kia Rio" required/>
+        </div>
+        <div class="form-group">
+          <label for="type">Тип оклейки</label>
+          <select id="type" name="type">
+            <option value="full">Полная оклейка</option>
+            <option value="partial">Частичная оклейка</option>
+            <option value="vinyl">Виниловая плёнка</option>
+            <option value="ppf">Плёнка PPF (антигравий)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn">Получить расчёт</button>
+        <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== ПОДВАЛ ===== -->
+  <footer>
+    <div class="container">
+      <p>PRO Detailing · Оклейка авто плёнкой · <a href="tel:+79677465557">+7 (967) 746-55-57</a></p>
+    </div>
+  </footer>
+
+  <!-- Яндекс.Метрика -->
+  <script>
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(XXXXXX, "init", {
+      clickmap: true,
+      trackLinks: true,
+      accurateTrackBounce: true,
+      webvisor: true
+    });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/XXXXXX" style="position:absolute; left:-9999px;" alt=""/></div></noscript>
+
+  <!-- Цель Метрики при отправке формы: замените XXXXXX на номер счётчика -->
+  <script>
+    document.getElementById('lead-form').addEventListener('submit', function () {
+      if (window.ym) { ym(XXXXXX, 'reachGoal', 'LEAD_FORM'); }
+    });
+  </script>
+
+</body>
+</html>
