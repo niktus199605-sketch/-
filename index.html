@@ -3,302 +3,303 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Оклейка авто плёнкой в Краснодаре — под ключ с гарантией</title>
-<meta name="description" content="Оклейка автомобиля плёнкой под ключ в Краснодаре. Полировка, керамика, антигравийная защита. Гарантия на плёнку и работу, свой склад, без переплат посредникам.">
+<title>Оклейка авто пленкой в Краснодаре — под ключ с гарантией</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Счетчик Яндекс.Метрики -->
+<script type="text/javascript">
+ (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+ m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+ (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+ ym(115000707, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115000707" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+<!-- /Yandex.Метрика counter -->
+
 <style>
-  :root{
-    --red:#e63946; --red-dark:#c42e3a; --dark:#1b1d22; --gray:#6b7280;
-    --light:#f5f5f4; --white:#fff; --radius:16px;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:'Manrope',Arial,sans-serif;color:var(--dark);background:var(--white);line-height:1.5}
+ :root{--accent:#f0403c;--blue:#2b6cf6;--dark:#1c2530}
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{font-family:'Montserrat',Arial,sans-serif;color:#333;background:#fff;line-height:1.5}
 
-  /* ===== HERO на весь экран ===== */
-  .hero{min-height:100vh;display:flex;background:var(--white)}
-  .hero-grid{display:flex;width:100%;align-items:stretch}
-  .hero-left{flex:1 1 55%;display:flex;flex-direction:column;justify-content:center;padding:48px 48px 48px max(48px,calc((100vw - 1200px)/2 + 48px))}
-  .hero-right{flex:1 1 45%;display:flex;min-height:100vh}
-  .hero-right img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
-  .badge{display:inline-block;background:#fdecee;color:var(--red);font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;margin-bottom:22px}
-  h1{font-size:clamp(34px,4.2vw,58px);font-weight:800;line-height:1.08;text-transform:uppercase;letter-spacing:.5px;margin-bottom:20px}
-  .lead{font-size:18px;color:#374151;margin-bottom:26px;max-width:560px}
-  .lead b{color:var(--dark)}
-  .features{list-style:none;margin-bottom:34px}
-  .features li{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:16px}
-  .f-ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:#fdecee;flex:0 0 38px}
-  .btn{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:18px;padding:18px 38px;border-radius:12px;text-decoration:none;border:none;cursor:pointer;transition:.2s}
-  .btn:hover{background:var(--red-dark);transform:translateY(-2px)}
+ /* ===== HERO (на весь экран) ===== */
+ .hero{background:#fff;min-height:100vh;display:flex}
+ .hero-grid{display:flex;gap:40px;align-items:stretch;width:100%}
+ .hero-left{flex:1.1;display:flex;flex-direction:column;justify-content:center;padding:60px 40px 60px max(20px,calc((100% - 1100px)/2 + 20px))}
+ .badge{display:inline-block;background:#fdecec;color:var(--accent);font-weight:700;padding:10px 20px;border-radius:50px;font-size:15px;margin-bottom:22px;align-self:flex-start}
+ h1{font-size:38px;font-weight:800;text-transform:uppercase;line-height:1.15;margin-bottom:18px}
+ .intro{font-size:17px;color:#555;margin-bottom:28px;max-width:520px}
+ .features{list-style:none;margin-bottom:34px}
+ .features li{display:flex;gap:14px;align-items:center;margin-bottom:16px;font-size:16px}
+ .f-ico{width:46px;height:46px;border-radius:12px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+ .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:17px;padding:16px 36px;border:none;border-radius:12px;cursor:pointer;text-decoration:none;transition:background .2s;font-family:inherit}
+ .btn:hover{background:#d93a36}
+ .hero-right{flex:1;position:relative;min-height:100vh}
+ .hero-right img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 
-  /* ===== Контентные секции ===== */
-  .section{padding:80px max(24px,calc((100vw - 1200px)/2))}
-  .section.gray{background:var(--light)}
-  h2{font-size:clamp(26px,3vw,38px);font-weight:800;text-transform:uppercase;line-height:1.15;margin-bottom:16px}
-  .sub{color:var(--gray);font-size:17px;margin-bottom:36px;max-width:640px}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-  .card{background:var(--white);border:1px solid #ececec;border-radius:var(--radius);padding:26px}
-  .card h3{font-size:19px;margin-bottom:8px}
-  .card p{color:var(--gray);font-size:15px}
-  .card .price{font-weight:800;font-size:20px;color:var(--red);margin-top:12px}
+ /* ===== CTA + QUIZ ===== */
+ .cta{background:var(--blue);color:#fff;padding:60px 0 70px;text-align:center}
+ .cta h2{font-size:32px;font-weight:800;text-transform:uppercase;margin-bottom:10px}
+ .cta .sub{opacity:.95;margin-bottom:34px;font-size:17px}
+ .quiz-card{max-width:640px;margin:0 auto;background:#fff;color:#222;border-radius:16px;overflow:hidden;text-align:left;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+ .quiz-progress{height:6px;background:#fdecec}
+ .quiz-bar{height:100%;width:14%;background:var(--accent);transition:width .3s}
+ .quiz-body{padding:30px 34px 10px;display:flex;gap:30px;align-items:flex-start;min-height:260px}
+ .quiz-q{flex:1;font-size:26px;font-weight:700;line-height:1.25}
+ .quiz-answers{flex:1;display:grid;gap:12px}
+ .opt{display:flex;align-items:center;gap:12px;background:#f5f5f7;border:2px solid transparent;border-radius:10px;padding:14px 16px;font-size:16px;cursor:pointer;transition:border-color .15s,background .15s}
+ .opt:hover{background:#efefef}
+ .opt.sel{border-color:var(--accent);background:#fff}
+ .opt .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--accent);flex-shrink:0;position:relative}
+ .opt.sel .dot::after{content:"";position:absolute;inset:3px;background:var(--accent);border-radius:50%}
+ .quiz-answers input[type=text],.quiz-answers input[type=tel]{width:100%;padding:14px 16px;border:2px solid #e5e5e5;border-radius:10px;font-size:16px;font-family:inherit;outline:none}
+ .quiz-answers input:focus{border-color:var(--accent)}
+ .quiz-consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#555;margin-top:6px}
+ .quiz-consent input{width:18px;height:18px;accent-color:var(--accent);margin-top:2px;flex-shrink:0}
+ .quiz-footer{display:flex;justify-content:space-between;align-items:center;padding:20px 34px 26px}
+ .quiz-step{color:#999;font-size:14px}
+ .quiz-nav{display:flex;gap:12px}
+ .nav-back{background:#fff;border:1px solid #ddd;border-radius:10px;width:52px;height:52px;font-size:20px;cursor:pointer;color:#555;transition:background .15s}
+ .nav-back:hover{background:#f3f3f3}
+ .nav-next{background:var(--accent);border:none;border-radius:10px;color:#fff;font-weight:700;font-size:16px;padding:0 30px;height:52px;cursor:pointer;transition:background .15s;font-family:inherit}
+ .nav-next:hover{background:#d93a36}
+ .nav-next:disabled{opacity:.45;cursor:not-allowed}
+ #success,#error{display:none;max-width:640px;margin:24px auto 0;background:#fff;color:#222;border-radius:14px;padding:26px;text-align:center;font-weight:600}
+ #success{border-top:4px solid #2ecc71}
+ #error{border-top:4px solid var(--accent)}
+ #error a{color:#2b6cf6}
 
-  /* ===== Квиз ===== */
-  .quiz{max-width:640px;margin:0 auto;background:var(--white);border:1px solid #ececec;border-radius:20px;padding:34px 30px;box-shadow:0 10px 40px rgba(0,0,0,.06)}
-  .q-step{display:none}
-  .q-step.active{display:block;animation:fade .25s ease}
-  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .q-num{color:var(--red);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
-  .q-title{font-size:22px;font-weight:800;margin-bottom:18px}
-  .opts{display:grid;gap:10px}
-  .opt{border:2px solid #ececec;border-radius:12px;padding:14px 16px;cursor:pointer;font-weight:600;font-size:16px;transition:.15s;background:#fff}
-  .opt:hover{border-color:var(--red)}
-  .opt.sel{border-color:var(--red);background:#fdecee}
-  input[type=text],input[type=tel]{width:100%;padding:14px 16px;border:2px solid #ececec;border-radius:12px;font-size:16px;font-family:inherit;margin-bottom:12px}
-  input:focus{outline:none;border-color:var(--red)}
-  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--gray);margin:6px 0 16px}
-  .consent input{margin-top:3px}
-  .q-nav{display:flex;gap:10px;margin-top:8px}
-  .q-back{background:none;border:none;color:var(--gray);font-size:15px;cursor:pointer;padding:10px}
-  .q-progress{height:5px;background:#ececec;border-radius:99px;margin-bottom:26px;overflow:hidden}
-  .q-progress div{height:100%;background:var(--red);width:0;transition:.3s}
-  .done{text-align:center;padding:20px 0}
-  .done .big{font-size:40px;margin-bottom:10px}
-  .done h3{font-size:24px;margin-bottom:8px}
+ footer{padding:30px 0;text-align:center;color:#777;font-size:14px}
+ footer a{color:#777}
 
-  /* ===== Футер ===== */
-  footer{background:var(--dark);color:#c9cdd4;padding:44px max(24px,calc((100vw - 1200px)/2));font-size:14px}
-  footer b{color:#fff}
-
-  @media(max-width:860px){
-    .hero{flex-direction:column;min-height:auto}
-    .hero-grid{flex-direction:column-reverse}
-    .hero-right{min-height:320px;flex:0 0 320px}
-    .hero-left{padding:32px 20px 40px}
-    .section{padding:56px 20px}
-    .quiz{padding:26px 18px}
-  }
+ @media(max-width:860px){
+ h1{font-size:29px}
+ .cta h2{font-size:23px}
+ .hero{min-height:0;display:block;padding:36px 0}
+ .hero-grid{flex-direction:column;gap:24px}
+ .hero-left{padding:0 20px}
+ .hero-right{order:-1;position:static;min-height:0}
+ .hero-right img{position:static;width:100%;height:300px;object-fit:cover;object-position:center top;border-radius:14px}
+ }
+ @media(max-width:640px){
+ .quiz-body{flex-direction:column;gap:16px;padding:24px 20px 6px;min-height:0}
+ .quiz-q{font-size:21px}
+ .quiz-footer{padding:18px 20px 22px}
+ .hero-right img{height:240px}
+ }
 </style>
 </head>
 <body>
 
-<!-- ================= HERO ================= -->
+<!-- ============ HERO ============ -->
 <header class="hero">
-  <div class="hero-grid">
-    <div class="hero-left">
-      <span class="badge">Оклейка «под ключ» — без переплат посредникам</span>
-      <h1>Оклеим ваш авто под&nbsp;ключ с&nbsp;гарантией и&nbsp;без&nbsp;переплат</h1>
-      <p class="lead">Я Дмитрий, мы с коллегами делаем <b>любую оклейку автомобилей</b>. Не завышаем стоимость — вы платите <b>только за плёнку и работу мастеров</b>.</p>
-      <ul class="features">
-        <li><span class="f-ico">🏠</span><span><b>Оборудованный бокс</b> и мастера с опытом</span></li>
-        <li><span class="f-ico">📦</span><span>Свой <b>склад плёнок</b> — без ожидания и наценки</span></li>
-        <li><span class="f-ico">🛡️</span><span><b>Гарантия</b> на плёнку и работу</span></li>
-      </ul>
-      <a href="#calc" class="btn">Рассчитать стоимость</a>
-    </div>
-    <div class="hero-right">
-      <img src="master.jpg" alt="Мастер Дмитрий и оклеенный автомобиль"
-           onerror="this.onerror=null;this.src='https://placehold.co/1040x1120/f5f5f5/999999?text=%D0%A4%D0%BE%D1%82%D0%BE+%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B0';">
-    </div>
-  </div>
+ <div class="hero-grid">
+ <div class="hero-left">
+ <span class="badge">Оклейка «под ключ» — без переплат посредникам</span>
+ <h1>Оклеим ваш автомобиль под&nbsp;ключ с&nbsp;гарантией и&nbsp;без переплат</h1>
+ <p class="intro">Я Дмитрий, мы с коллегами делаем <b>любую оклейку автомобилей</b>. Не завышаем стоимость — вы платите <b>только за пленку и работу мастеров</b>.</p>
+ <ul class="features">
+ <li><span class="f-ico">🏠</span><span><b>Оборудованный бокс</b> и мастера с опытом</span></li>
+ <li><span class="f-ico">📦</span><span>Свой <b>склад плёнок</b> — без ожидания и наценок</span></li>
+ <li><span class="f-ico">🛡️</span><span><b>Гарантия</b> на пленку и работу</span></li>
+ </ul>
+ <a href="#calc" class="btn">Рассчитать стоимость</a>
+ </div>
+ <div class="hero-right">
+ <img src="master.jpg" alt="Мастер Дмитрий и оклеенный автомобиль"
+ onerror="this.onerror=null;this.src='https://placehold.co/520x560/f5f5f5/999999?text=Фото+мастера+и+авто'">
+ </div>
+ </div>
 </header>
 
-<!-- ================= УСЛУГИ ================= -->
-<section class="section">
-  <h2>Что делаем</h2>
-  <p class="sub">Работаем с плёнками премиум-класса: KPMF, Oracal, SunTek. Точную цену под ваш авто считаем после квиза — он займёт минуту.</p>
-  <div class="cards">
-    <div class="card"><h3>Полная оклейка кузова</h3><p>Плёнка под цвет или с эффектами: мат, сатин, глянец, хром. Защита ЛКП от сколов и царапин.</p><div class="price">от 60 000 ₽</div></div>
-    <div class="card"><h3>Антигравийная защита</h3><p>Полиуретановая плёнка на зоны риска: капот, бампер, зеркала, стойки.</p><div class="price">от 25 000 ₽</div></div>
-    <div class="card"><h3>Полировка и керамика</h3><p>Восстановление блеска ЛКП и защитное покрытие от реагентов и грязи.</p><div class="price">от 12 000 ₽</div></div>
-    <div class="card"><h3>Тонировка и стёкла</h3><p>Тонировка стёкол плёнкой с атермальным эффектом — прохлада летом.</p><div class="price">от 8 000 ₽</div></div>
-  </div>
+<!-- ============ ТЕСТ ============ -->
+<section class="cta" id="calc">
+ <div class="container">
+ <h2>Не надо переплачивать — просто сравните цены</h2>
+ <p class="sub">Ответьте на 7 коротких вопросов — и мы рассчитаем точную стоимость оклейки</p>
+
+ <div class="quiz-card" id="quiz">
+ <div class="quiz-progress"><div class="quiz-bar" id="quizBar"></div></div>
+ <div class="quiz-body">
+ <div class="quiz-q" id="quizTitle"></div>
+ <div class="quiz-answers" id="quizAnswers"></div>
+ </div>
+ <div class="quiz-footer">
+ <span class="quiz-step" id="quizStep"></span>
+ <div class="quiz-nav">
+ <button class="nav-back" id="backBtn" type="button">←</button>
+ <button class="nav-next" id="nextBtn" type="button">Далее →</button>
+ </div>
+ </div>
+ </div>
+
+ <div id="success">✅ Заявка отправлена! Дмитрий свяжется с вами в ближайшее время.</div>
+ <div id="error">⚠️ Не получилось отправить автоматически.<br>Позвоните: <a href="tel:+79397869918" style="color:#2b6cf6;font-weight:700">+7 (939) 786-99-18</a> или напишите в MAX</div>
+ </div>
 </section>
 
-<!-- ================= КВИЗ ================= -->
-<section class="section gray" id="calc">
-  <h2>Рассчитайте стоимость за 1 минуту</h2>
-  <p class="sub">Ответьте на 7 коротких вопросов — пришлём расчёт под вашу модель в MAX или позвоним.</p>
+<footer>© 2026 Оклейка авто в Краснодаре · <a href="tel:+79397869918">+7 (939) 786-99-18</a></footer>
 
-  <form class="quiz" id="quiz">
-    <div class="q-progress"><div id="qbar"></div></div>
-
-    <div class="q-step active" data-step="1">
-      <div class="q-num">Вопрос 1 из 7</div>
-      <div class="q-title">Какой у вас автомобиль?</div>
-      <div class="opts">
-        <div class="opt">Седан / хэтчбек</div>
-        <div class="opt">Кроссовер / SUV</div>
-        <div class="opt">Внедорожник / минивэн</div>
-        <div class="opt">Бизнес / представительский класс</div>
-        <div class="opt">Коммерческий транспорт</div>
-      </div>
-    </div>
-
-    <div class="q-step" data-step="2">
-      <div class="q-num">Вопрос 2 из 7</div>
-      <div class="q-title">Какая услуга интересует?</div>
-      <div class="opts">
-        <div class="opt">Полная оклейка кузова</div>
-        <div class="opt">Антигравийная защита (полиуретан)</div>
-        <div class="opt">Полировка / керамика</div>
-        <div class="opt">Тонировка стёкол</div>
-        <div class="opt">Пока не знаю — посоветуйте</div>
-      </div>
-    </div>
-
-    <div class="q-step" data-step="3">
-      <div class="q-num">Вопрос 3 из 7</div>
-      <div class="q-title">Какая плёнка вам ближе?</div>
-      <div class="opts">
-        <div class="opt">Глянцевая (как заводская)</div>
-        <div class="opt">Матовая / сатин</div>
-        <div class="opt">Прозрачная (защита цвета)</div>
-        <div class="opt">Хочу посмотреть варианты</div>
-      </div>
-    </div>
-
-    <div class="q-step" data-step="4">
-      <div class="q-num">Вопрос 4 из 7</div>
-      <div class="q-title">Когда хотите выполнить работы?</div>
-      <div class="opts">
-        <div class="opt">В ближайшие дни</div>
-        <div class="opt">В течение месяца</div>
-        <div class="opt">Просто прикидываю цену</div>
-      </div>
-    </div>
-
-    <div class="q-step" data-step="5">
-      <div class="q-num">Вопрос 5 из 7</div>
-      <div class="q-title">Вы в Краснодаре или рядом?</div>
-      <div class="opts">
-        <div class="opt">Да, Краснодар / пригород</div>
-        <div class="opt">Другой город Краснодарского края</div>
-        <div class="opt">Другой регион</div>
-      </div>
-    </div>
-
-    <div class="q-step" data-step="6">
-      <div class="q-num">Вопрос 6 из 7</div>
-      <div class="q-title">Как вас зовут?</div>
-      <input type="text" id="qname" placeholder="Ваше имя" autocomplete="name">
-    </div>
-
-    <div class="q-step" data-step="7">
-      <div class="q-num">Вопрос 7 из 7</div>
-      <div class="q-title">Куда отправить расчёт?</div>
-      <input type="tel" id="qphone" placeholder="+7 (___) ___-__-__" autocomplete="tel">
-      <label class="consent"><input type="checkbox" id="qconsent" checked>Согласен с обработкой персональных данных и получением сообщения</label>
-    </div>
-
-    <div class="q-nav">
-      <button type="button" class="q-back" id="qback" style="visibility:hidden">← Назад</button>
-      <button type="button" class="btn" id="qnext">Далее</button>
-    </div>
-  </form>
-</section>
-
-<!-- ================= ФУТЕР ================= -->
-<footer>
-  <p><b>Оклейка авто в Краснодаре</b> — Дмитрий и команда. Оборудованный бокс, свой склад плёнок, гарантия на работу.</p>
-  <p style="margin-top:8px">Работаем ежедневно, запись по телефону и в MAX. Отвечаем в течение 15 минут в рабочее время.</p>
-</footer>
-
-<!-- Yandex.Metrika -->
 <script>
-(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
-ym(115000707,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/115000707" style="position:absolute;left:-9999px" alt=""></div></noscript>
+/* ============================================================
+ НАСТРОЙКИ
+ ============================================================ */
+const ALBATO_WEBHOOK = "https://h.albato.ru/wh/29519/1lf1sr8/rImQ43jKYtJFx3vldqYSbB_WZsyjaWpQ1Ap9kyKEWmc/";
+const METRIKA_ID = 115000707;
 
-<!-- ===== Квиз и отправка в MAX ===== -->
-<script>
-const MAX_BOT_TOKEN = "f9LHodD0cOL66wztEkIxB7GyQLod50mDWuWP2vCer0O-2XaMD3QqbLJm7_C81YlPKtBdh4Isa_-ab7dTGnIZ";
-const MAX_USER_ID   = "653116479";
+/* ---- Вопросы квиза (7 шагов) ---- */
+const steps = [
+ { q: "Марка, модель и год выпуска автомобиля?", type: "input", placeholder: "Например: Kia Rio, 2021" },
+ { q: "Состояние автомобиля?", options: ["Новый из салона", "С пробегом", "Пока не знаю"] },
+ { q: "Что планируете оклеить?", options: ["Полная оклейка", "Зоны риска", "Отдельные части", "Пока не знаю"] },
+ { q: "Какой тип плёнки хотите?", options: ["Глянцевая прозрачная", "Матовая прозрачная", "Цветная", "Пока не знаю"] },
+ { q: "Какие сроки по оклейке?", options: ["Срочно", "До 7 дней", "До 14 дней", "До 30 дней", "До 60 дней", "Пока не знаю"] },
+ { q: "Где вам удобнее получить расчет?", options: ["Макс", "Telegram", "WhatsApp", "Перезвоните мне", "Пока не знаю"] },
+ { q: "Ваш номер телефона", type: "phone" }
+];
 
-const answers = {};
-let step = 1;
-const TOTAL = 7;
-const steps = document.querySelectorAll('.q-step');
-const bar = document.getElementById('qbar');
-const btnNext = document.getElementById('qnext');
-const btnBack = document.getElementById('qback');
+const quiz = document.getElementById('quiz');
+const title = document.getElementById('quizTitle');
+const answersBox = document.getElementById('quizAnswers');
+const stepLabel = document.getElementById('quizStep');
+const bar = document.getElementById('quizBar');
+const nextBtn = document.getElementById('nextBtn');
+const backBtn = document.getElementById('backBtn');
+const okBox = document.getElementById('success');
+const errBox = document.getElementById('error');
 
-function show(n){
-  step = n;
-  steps.forEach(s => s.classList.toggle('active', +s.dataset.step === n));
-  bar.style.width = (n / TOTAL * 100) + '%';
-  btnBack.style.visibility = n > 1 ? 'visible' : 'hidden';
-  btnNext.textContent = n === 7 ? 'Получить расчёт' : 'Далее';
+let step = 0;
+const answers = new Array(steps.length).fill("");
+
+function render(){
+ const s = steps[step];
+ title.innerHTML = s.q;
+ stepLabel.textContent = "Шаг: " + (step + 1) + "/7";
+ bar.style.width = ((step + 1) / steps.length * 100) + "%";
+ backBtn.style.visibility = step === 0 ? "hidden" : "visible";
+ nextBtn.textContent = step === steps.length - 1 ? "Отправить" : "Далее →";
+ nextBtn.disabled = true;
+ answersBox.innerHTML = "";
+
+ if (s.type === "input" || s.type === "phone"){
+ const inp = document.createElement("input");
+ inp.type = s.type === "phone" ? "tel" : "text";
+ inp.id = "quizInput";
+ inp.placeholder = s.placeholder || "+7 (___) ___-__-__";
+ inp.autocomplete = s.type === "phone" ? "tel" : "off";
+ inp.value = answers[step] || "";
+ answersBox.appendChild(inp);
+
+ if (s.type === "phone"){
+ const consent = document.createElement("label");
+ consent.className = "quiz-consent";
+ consent.innerHTML = '<input type="checkbox" id="consent"> ' +
+ 'Я принимаю условия <a href="#" style="color:#2b6cf6">политики конфиденциальности</a> ' +
+ 'и даю согласие на обработку моих персональных данных';
+ answersBox.appendChild(consent);
+ inp.addEventListener('input', validate);
+ consent.querySelector('#consent').addEventListener('change', validate);
+ } else {
+ inp.addEventListener('input', function(){ answers[step] = inp.value; validate(); });
+ }
+ if (inp.value) validate();
+ setTimeout(function(){ inp.focus(); }, 30);
+ } else {
+ s.options.forEach(function(opt){
+ const el = document.createElement("div");
+ el.className = "opt" + (answers[step] === opt ? " sel" : "");
+ el.innerHTML = '<span class="dot"></span><span>' + opt + '</span>';
+ el.addEventListener('click', function(){
+ answers[step] = opt;
+ answersBox.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
+ el.classList.add('sel');
+ validate();
+ setTimeout(next, 250);
+ });
+ answersBox.appendChild(el);
+ });
+ if (answers[step]) validate();
+ }
 }
 
-document.querySelectorAll('.opts').forEach(group => {
-  group.addEventListener('click', e => {
-    const opt = e.target.closest('.opt');
-    if(!opt) return;
-    group.querySelectorAll('.opt').forEach(o => o.classList.remove('sel'));
-    opt.classList.add('sel');
-    const q = group.closest('.q-step').dataset.step;
-    answers['q' + q] = opt.textContent.trim();
-    setTimeout(() => show(step + 1), 250);
-  });
-});
-
-btnBack.addEventListener('click', () => show(Math.max(1, step - 1)));
-
-// маска телефона
-const phoneInput = document.getElementById('qphone');
-phoneInput.addEventListener('input', () => {
-  let d = phoneInput.value.replace(/\D/g,'');
-  if(d.startsWith('8')) d = '7' + d.slice(1);
-  if(!d.startsWith('7')) d = '7' + d;
-  d = d.slice(0,11);
-  let out = '+7';
-  if(d.length > 1) out += ' (' + d.slice(1,4);
-  if(d.length >= 5) out += ') ' + d.slice(4,7);
-  if(d.length >= 8) out += '-' + d.slice(7,9);
-  if(d.length >= 10) out += '-' + d.slice(9,11);
-  phoneInput.value = out;
-});
-
-function summary(){
-  const map = {q1:'Автомобиль', q2:'Услуга', q3:'Плёнка', q4:'Срок', q5:'Город'};
-  let s = '🚗 Новая заявка с сайта «Оклейка авто»\n\n';
-  for(const k in map) s += map[k] + ': ' + (answers[k] || '—') + '\n';
-  s += 'Имя: ' + (document.getElementById('qname').value || '—') + '\n';
-  s += 'Телефон: ' + (phoneInput.value || '—');
-  return s;
+function validate(){
+ const s = steps[step];
+ let ok = false;
+ if (s.type === "phone"){
+ const ph = document.getElementById('quizInput');
+ const cs = document.getElementById('consent');
+ ok = ph && ph.value.trim().replace(/\D/g,'').length >= 10 && cs && cs.checked;
+ } else if (s.type === "input"){
+ ok = (document.getElementById('quizInput').value.trim().length > 2);
+ } else {
+ ok = !!answers[step];
+ }
+ nextBtn.disabled = !ok;
 }
 
-function sendToMax(text){
-  const url = 'https://botapi.max.ru/messages?chat_id=' + encodeURIComponent(MAX_USER_ID) +
-              '&access_token=' + encodeURIComponent(MAX_BOT_TOKEN);
-  fetch(url, {
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({text: text})
-  }).catch(()=>{});
+function next(){
+ const s = steps[step];
+ if (s.type === "input" || s.type === "phone"){
+ answers[step] = document.getElementById('quizInput').value.trim();
+ }
+ if (step < steps.length - 1){
+ step++;
+ render();
+ } else {
+ submit();
+ }
 }
 
-btnNext.addEventListener('click', () => {
-  if(step < 7){ show(step + 1); return; }
-
-  const name = document.getElementById('qname').value.trim();
-  if(!name){ document.getElementById('qname').focus(); return; }
-  if(phoneInput.value.replace(/\D/g,'').length < 11){ phoneInput.focus(); return; }
-  if(!document.getElementById('qconsent').checked){ return; }
-
-  if(window.ym) ym(115000707,'reachGoal','quiz_submit');
-
-  sendToMax(summary());
-
-  document.getElementById('quiz').innerHTML =
-    '<div class="done"><div class="big">✅</div><h3>Заявка отправлена!</h3>' +
-    '<p style="color:#6b7280;margin-bottom:18px">' + name + ', расчёт уже летит в MAX. Ответим в течение 15 минут в рабочее время.</p>' +
-    '<a class="btn" href="#calc" onclick="location.reload()">Отправить ещё одну заявку</a></div>';
+nextBtn.addEventListener('click', next);
+backBtn.addEventListener('click', function(){
+ if (step > 0){ step--; render(); }
 });
+
+/* ---- Отправка через Albato -> MAX ---- */
+function submit(){
+ const lines = [
+ "🚗 Новая заявка с сайта",
+ "Авто: " + (answers[0] || "—"),
+ "Состояние: " + (answers[1] || "—"),
+ "Что оклеить: " + (answers[2] || "—"),
+ "Плёнка: " + (answers[3] || "—"),
+ "Сроки: " + (answers[4] || "—"),
+ "Связь: " + (answers[5] || "—"),
+ "Телефон: " + (answers[6] || "—")
+ ];
+ const payload = {
+ phone: answers[6] || "",
+ car: answers[0] || "",
+ condition: answers[1] || "",
+ scope: answers[2] || "",
+ film: answers[3] || "",
+ timing: answers[4] || "",
+ contact: answers[5] || "",
+ message: lines.join("\n"),
+ source: "Квиз на сайте — оклейка авто"
+ };
+
+ fetch(ALBATO_WEBHOOK, {
+ method: "POST",
+ headers: { "Content-Type": "application/json" },
+ body: JSON.stringify(payload)
+ }).then(function(r){
+ if (r.ok){
+ quiz.style.display = "none";
+ okBox.style.display = "block";
+ if (typeof ym !== "undefined") ym(METRIKA_ID, "reachGoal", "LEAD_FORM");
+ } else { showError(); }
+ }).catch(function(){ showError(); });
+}
+
+function showError(){
+ quiz.style.display = "none";
+ errBox.style.display = "block";
+ if (typeof ym !== "undefined") ym(METRIKA_ID, "reachGoal", "LEAD_FALLBACK");
+}
+
+render();
 </script>
 </body>
 </html>
