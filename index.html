@@ -11,7 +11,7 @@
 <!-- Счетчик Яндекс.Метрики -->
 <script type="text/javascript">
  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
- m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+ m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t),k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
  (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
  ym(115000707, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
 </script>
@@ -25,23 +25,21 @@
  .container{max-width:1140px;margin:0 auto;padding:0 20px}
 
  /* ===== HERO ===== */
- .hero{position:relative;overflow:hidden;background:#f4f4f4}
- .hero-photo{position:absolute;top:0;right:0;height:100%;width:46%;object-fit:cover;object-position:center}
- .hero-fade{position:absolute;top:0;right:40%;width:14%;height:100%;background:linear-gradient(90deg,#f4f4f4,rgba(244,244,244,0))}
- .hero-inner{position:relative;z-index:2;max-width:1140px;margin:0 auto;padding:70px 20px;max-width:calc(52% + 20px)}
+ .hero{background:linear-gradient(90deg,#fff 55%,#f2f2f2 100%);padding:60px 0}
+ .hero-grid{display:flex;gap:40px;align-items:center}
+ .hero-left{flex:1.1}
+ .hero-photo{flex:1;text-align:center;min-height:520px;display:flex;align-items:flex-end;justify-content:center}
+ .hero-photo img{max-width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:14px}
 
- .badge{display:inline-block;background:var(--accent);color:#fff;font-weight:700;padding:10px 22px;border-radius:50px;font-size:15px;margin-bottom:22px}
- h1{font-size:38px;font-weight:800;text-transform:uppercase;line-height:1.15;margin-bottom:18px;color:#1c2530}
- .intro{font-size:17px;color:#555;margin-bottom:28px;max-width:540px}
- .features{list-style:none;margin-bottom:30px}
+ .badge{display:inline-block;background:var(--accent);color:#fff;font-weight:700;padding:10px 20px;border-radius:50px;font-size:15px;margin-bottom:22px}
+ h1{font-size:38px;font-weight:800;text-transform:uppercase;line-height:1.15;margin-bottom:18px}
+ .intro{font-size:17px;color:#555;margin-bottom:28px;max-width:520px}
+ .features{list-style:none;margin-bottom:24px}
  .features li{display:flex;gap:14px;align-items:center;margin-bottom:16px;font-size:16px}
  .f-ico{width:46px;height:46px;border-radius:12px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:17px;padding:16px 36px;border:none;border-radius:12px;cursor:pointer;text-decoration:none;transition:background .2s;font-family:inherit}
  .btn:hover{background:#d93a36}
-
- /* Фото рядом с преимуществами — только для мобильных */
- .feat-row{display:flex;gap:16px;align-items:stretch}
- .feat-photo{display:none;border-radius:14px}
+ .hero-photo-mobile{display:none}
 
  /* ===== CTA + QUIZ ===== */
  .cta{background:var(--blue);color:#fff;padding:60px 0 70px;text-align:center}
@@ -77,27 +75,31 @@
 
  footer{padding:30px 0;text-align:center;color:#777;font-size:14px}
 
- /* ===== МОБИЛЬНАЯ ВЕРСИЯ ===== */
+ /* ===== МОБИЛЬНАЯ ВЕРСИЯ: всё в один экран, как у конкурента ===== */
  @media(max-width:860px){
-   .hero{padding:32px 0 36px}
-   .hero-photo,.hero-fade{display:none}
-   .hero-inner{max-width:100%;padding:0 20px}
-   h1{font-size:29px}
-   .cta h2{font-size:23px}
-   .intro{font-size:16px;max-width:100%}
-
-   /* Фото в потоке: справа от списка преимуществ, по высоте всего списка */
-   .feat-row{gap:14px;margin-bottom:24px}
-   .features{margin-bottom:0;flex:1}
-   .feat-photo{display:block;width:40%;object-fit:cover;object-position:center;align-self:stretch;border-radius:14px}
-
-   /* Кнопка на всю ширину */
-   .btn{display:block;width:100%;text-align:center}
+   .container{padding:0 16px}
+   .hero{padding:22px 0 26px}
+   .hero-grid{display:block}
+   .hero-photo{display:none}
+   .badge{font-size:12px;padding:8px 16px;border-radius:40px;margin-bottom:14px}
+   h1{font-size:27px;line-height:1.12;margin-bottom:12px}
+   .intro{font-size:15px;margin-bottom:0}
+   .features-wrap{display:flex;align-items:stretch;gap:8px;margin-top:18px}
+   .features{flex:1}
+   .features li{font-size:13.5px;gap:10px;margin-bottom:12px;align-items:flex-start}
+   .features li:last-child{margin-bottom:2px}
+   .f-ico{width:38px;height:38px;font-size:18px;border-radius:10px}
+   .hero-photo-mobile{display:block;flex:0 0 44%;align-self:stretch;margin-right:-16px;overflow:hidden}
+   .hero-photo-mobile img{width:100%;height:100%;object-fit:cover;object-position:bottom center;display:block}
+   .cta{padding:26px 0 36px}
+   .cta h2{font-size:21px;line-height:1.2;text-align:left}
+   .cta .sub{font-size:15px;margin-bottom:16px;text-align:left}
  }
+
  @media(max-width:640px){
-   .quiz-body{flex-direction:column;gap:16px;padding:24px 20px 6px;min-height:0}
-   .quiz-q{font-size:21px}
-   .quiz-footer{padding:18px 20px 22px}
+   .quiz-body{flex-direction:column;gap:16px;padding:22px 18px 6px;min-height:0}
+   .quiz-q{font-size:20px}
+   .quiz-footer{padding:16px 18px 20px}
  }
 </style>
 </head>
@@ -105,23 +107,28 @@
 
 <!-- ============ HERO ============ -->
 <header class="hero">
- <img class="hero-photo" src="master.jpg" alt="Мастер Дмитрий и оклеенный автомобиль"
-  onerror="this.onerror=null;this.src='https://placehold.co/900x700/f5f5f5/999999?text=Фото+мастера+и+авто'">
- <div class="hero-fade"></div>
- <div class="hero-inner">
-  <span class="badge">Оклейка «под ключ» — без переплат посредникам</span>
-  <h1>Оклеим ваш автомобиль под&nbsp;ключ с&nbsp;гарантией и&nbsp;без переплат</h1>
-  <p class="intro">Я Дмитрий, мы с коллегами делаем <b>любую оклейку автомобилей</b>. Не завышаем стоимость — вы платите <b>только за пленку и работу мастеров</b>.</p>
-  <div class="feat-row">
-   <ul class="features">
-    <li><span class="f-ico">🏠</span><span><b>Оборудованный бокс</b> и мастера с опытом</span></li>
-    <li><span class="f-ico">📦</span><span>Свой <b>склад плёнок</b> — без ожидания и наценок</span></li>
-    <li><span class="f-ico">🛡️</span><span><b>Гарантия</b> на пленку и работу</span></li>
-   </ul>
-   <img class="feat-photo" src="master.jpg" alt="Мастер Дмитрий и оклеенный автомобиль"
-    onerror="this.onerror=null;this.src='https://placehold.co/420x560/f5f5f5/999999?text=Фото'" />
+ <div class="container hero-grid">
+  <div class="hero-left">
+   <span class="badge">Оклейка «под ключ» — без переплат посредникам</span>
+   <h1>Оклеим ваш авто под&nbsp;ключ с&nbsp;гарантией и&nbsp;без переплат</h1>
+   <p class="intro">Я Дмитрий, мы с коллегами делаем <b>любую оклейку автомобилей</b>. Не завышаем стоимость — вы платите <b>только за пленку и работу мастеров</b>.</p>
+   <div class="features-wrap">
+    <ul class="features">
+     <li><span class="f-ico">🏠</span><span><b>Оборудованный бокс</b> и мастера с опытом</span></li>
+     <li><span class="f-ico">📦</span><span>Свой <b>склад плёнок</b> — без ожидания и наценок</span></li>
+     <li><span class="f-ico">🛡️</span><span><b>Гарантия</b> на пленку и работу</span></li>
+    </ul>
+    <div class="hero-photo-mobile">
+     <img src="master.jpg" alt="Мастер и оклеенный автомобиль"
+      onerror="this.onerror=null;this.src='https://placehold.co/520x560/f5f5f5/999999?text=Фото+мастера+и+авто'">
+    </div>
+   </div>
+   <a href="#calc" class="btn btn-hero">Рассчитать стоимость</a>
   </div>
-  <a href="#calc" class="btn">Рассчитать стоимость</a>
+  <div class="hero-photo">
+   <img src="master.jpg" alt="Мастер Дмитрий и оклеенный автомобиль"
+    onerror="this.onerror=null;this.src='https://placehold.co/900x1200/f5f5f5/999999?text=Фото+мастера+и+авто'">
+  </div>
  </div>
 </header>
 
@@ -140,8 +147,8 @@
    <div class="quiz-footer">
     <span class="quiz-step" id="quizStep"></span>
     <div class="quiz-nav">
-     <button class="nav-back" id="backBtn" type="button">&larr;</button>
-     <button class="nav-next" id="nextBtn" type="button">Далее &rarr;</button>
+     <button class="nav-back" id="backBtn" type="button">←</button>
+     <button class="nav-next" id="nextBtn" type="button">Далее →</button>
     </div>
    </div>
   </div>
@@ -151,7 +158,7 @@
  </div>
 </section>
 
-<footer>© 2026 Оклейка авто в Краснодаре · <a href="tel:+79397869918">+7 (939) 786-99-18</a></footer>
+<footer>© 2026 Оклейка авто в Краснодаре · <a href="tel:+79397869918">+7 (939) 786-9918</a></footer>
 
 <script>
 /* ============================================================
@@ -195,72 +202,72 @@ function render(){
  answersBox.innerHTML = "";
 
  if (s.type === "input" || s.type === "phone"){
- const inp = document.createElement("input");
- inp.type = s.type === "phone" ? "tel" : "text";
- inp.id = "quizInput";
- inp.placeholder = s.placeholder || "+7 (___) ___-__-__";
- inp.autocomplete = s.type === "phone" ? "tel" : "off";
- answersBox.appendChild(inp);
+  const inp = document.createElement("input");
+  inp.type = s.type === "phone" ? "tel" : "text";
+  inp.id = "quizInput";
+  inp.placeholder = s.placeholder || "+7 (___) ___-__-__";
+  inp.autocomplete = s.type === "phone" ? "tel" : "off";
+  answersBox.appendChild(inp);
 
- if (s.type === "phone"){
- /* Маска: поле сразу открывается с +7, остальные цифры форматируются автоматически */
- inp.value = "+7";
- answers[step] = "+7";
+  if (s.type === "phone"){
+   /* Маска: поле сразу открывается с +7, остальные цифры форматируются автоматически */
+   inp.value = "+7";
+   answers[step] = "+7";
 
- const consent = document.createElement("label");
- consent.className = "quiz-consent";
- consent.innerHTML = '<input type="checkbox" id="consent"> ' +
- 'Я принимаю условия <a href="#" style="color:#2b6cf6">политики конфиденциальности</a> ' +
- 'и даю согласие на обработку моих персональных данных';
- answersBox.appendChild(consent);
- consent.querySelector('#consent').addEventListener('change', validate);
+   const consent = document.createElement("label");
+   consent.className = "quiz-consent";
+   consent.innerHTML = '<input type="checkbox" id="consent"> ' +
+    'Я принимаю условия <a href="#" style="color:#2b6cf6">политики конфиденциальности</a> ' +
+    'и даю согласие на обработку моих персональных данных';
+   answersBox.appendChild(consent);
+   consent.querySelector('#consent').addEventListener('change', validate);
 
- inp.addEventListener('focus', function(){
- setTimeout(function(){ inp.setSelectionRange(inp.value.length, inp.value.length); }, 0);
- });
+   inp.addEventListener('focus', function(){
+    setTimeout(function(){ inp.setSelectionRange(inp.value.length, inp.value.length); }, 0);
+   });
 
- inp.addEventListener('input', function(){
- const raw = inp.value.replace(/\D/g, '');
- if (raw.length === 0){ inp.value = ""; answers[step] = ""; validate(); return; }
- let d = raw;
- if (d.charAt(0) === "8") d = "7" + d.slice(1);
- if (d.charAt(0) === "7") d = d.slice(1);
- d = d.slice(0, 10);
- let out = "+7";
- if (d.length > 0) out += " (" + d.slice(0, 3);
- if (d.length >= 3) out += ")";
- if (d.length > 3) out += " " + d.slice(3, 6);
- if (d.length > 6) out += "-" + d.slice(6, 8);
- if (d.length > 8) out += "-" + d.slice(8, 10);
- inp.value = out;
- answers[step] = out;
- setTimeout(function(){ inp.setSelectionRange(out.length, out.length); }, 0);
- validate();
- });
+   inp.addEventListener('input', function(){
+    const raw = inp.value.replace(/\D/g, '');
+    if (raw.length === 0){ inp.value = ""; answers[step] = ""; validate(); return; }
+    let d = raw;
+    if (d.charAt(0) === "8") d = "7" + d.slice(1);   /* начали с 8 — меняем на 7 */
+    if (d.charAt(0) === "7") d = d.slice(1);          /* префикс +7 уже в поле */
+    d = d.slice(0, 10);
+    let out = "+7";
+    if (d.length > 0) out += " (" + d.slice(0, 3);
+    if (d.length >= 3) out += ")";
+    if (d.length > 3) out += " " + d.slice(3, 6);
+    if (d.length > 6) out += "-" + d.slice(6, 8);
+    if (d.length > 8) out += "-" + d.slice(8, 10);
+    inp.value = out;
+    answers[step] = out;
+    setTimeout(function(){ inp.setSelectionRange(out.length, out.length); }, 0);
+    validate();
+   });
 
- validate();
- setTimeout(function(){ inp.focus(); }, 30);
+   validate();
+   setTimeout(function(){ inp.focus(); }, 30);
+  } else {
+   inp.value = answers[step] || "";
+   inp.addEventListener('input', function(){ answers[step] = inp.value; validate(); });
+   validate();
+   setTimeout(function(){ inp.focus(); }, 30);
+  }
  } else {
- inp.value = answers[step] || "";
- inp.addEventListener('input', function(){ answers[step] = inp.value; validate(); });
- validate();
- setTimeout(function(){ inp.focus(); }, 30);
- }
- } else {
- s.options.forEach(function(opt){
- const el = document.createElement("div");
- el.className = "opt" + (answers[step] === opt ? " sel" : "");
- el.innerHTML = '<span class="dot"></span><span>' + opt + '</span>';
- el.addEventListener("click", function(){
- answers[step] = opt;
- answersBox.querySelectorAll(".opt").forEach(function(o){ o.classList.remove("sel"); });
- el.classList.add("sel");
- validate();
- setTimeout(next, 250);
- });
- answersBox.appendChild(el);
- });
- if (answers[step]) validate();
+  s.options.forEach(function(opt){
+   const el = document.createElement("div");
+   el.className = "opt" + (answers[step] === opt ? " sel" : "");
+   el.innerHTML = '<span class="dot"></span><span>' + opt + '</span>';
+   el.addEventListener("click", function(){
+    answers[step] = opt;
+    answersBox.querySelectorAll(".opt").forEach(function(o){ o.classList.remove("sel"); });
+    el.classList.add("sel");
+    validate();
+    setTimeout(next, 250);
+   });
+   answersBox.appendChild(el);
+  });
+  if (answers[step]) validate();
  }
 }
 
@@ -268,13 +275,13 @@ function validate(){
  const s = steps[step];
  let ok = false;
  if (s.type === "phone"){
- const ph = document.getElementById('quizInput');
- const cs = document.getElementById('consent');
- ok = ph && ph.value.trim().replace(/\D/g,'').length === 11 && cs && cs.checked;
+  const ph = document.getElementById('quizInput');
+  const cs = document.getElementById('consent');
+  ok = ph && ph.value.trim().replace(/\D/g,'').length === 11 && cs && cs.checked;
  } else if (s.type === "input"){
- ok = (document.getElementById('quizInput').value.trim().length > 2);
+  ok = (document.getElementById('quizInput').value.trim().length > 2);
  } else {
- ok = !!answers[step];
+  ok = !!answers[step];
  }
  nextBtn.disabled = !ok;
 }
@@ -282,17 +289,18 @@ function validate(){
 function next(){
  const s = steps[step];
  if (s.type === "input" || s.type === "phone"){
- answers[step] = document.getElementById('quizInput').value.trim();
+  answers[step] = document.getElementById('quizInput').value.trim();
  }
  if (step < steps.length - 1){
- if (typeof ym !== "undefined"){
- if (step === 0) ym(METRIKA_ID, "reachGoal", "step1_done");
- if (step === 1) ym(METRIKA_ID, "reachGoal", "step2_done");
- }
- step++;
- render();
+  /* Цели Метрики: первый и второй шаги */
+  if (typeof ym !== "undefined"){
+   if (step === 0) ym(METRIKA_ID, "reachGoal", "step1_done");
+   if (step === 1) ym(METRIKA_ID, "reachGoal", "step2_done");
+  }
+  step++;
+  render();
  } else {
- submit();
+  submit();
  }
 }
 
@@ -304,19 +312,20 @@ backBtn.addEventListener('click', function(){
 /* ---- Отправка в Albato (MAX) ---- */
 function submit(){
  const params = {
- car: answers[0] || "",
- state: answers[1] || "",
- service: answers[2] || "",
- film: answers[3] || "",
- term: answers[4] || "",
- messenger: answers[5] || "",
- phone: answers[6] || ""
+  car: answers[0] || "",
+  state: answers[1] || "",
+  service: answers[2] || "",
+  film: answers[3] || "",
+  term: answers[4] || "",
+  messenger: answers[5] || "",
+  phone: answers[6] || ""
  };
  const qs = Object.keys(params).map(function(k){
- return k + "=" + encodeURIComponent(params[k]);
+  return k + "=" + encodeURIComponent(params[k]);
  }).join("&");
  const url = ALBATO_WEBHOOK + "?" + qs + "&ts=" + Date.now();
 
+ // Отправка GET-запросом (данные в адресе) — браузер не блокирует такие запросы
  new Image().src = url;
 
  quiz.style.display = "none";
