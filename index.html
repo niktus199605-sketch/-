@@ -25,22 +25,23 @@
  .container{max-width:1140px;margin:0 auto;padding:0 20px}
 
  /* ===== HERO ===== */
- /* Секция без перепадов фона: фото прижато к правому краю и тянется на всю высоту, как у конкурента */
- .hero{position:relative;overflow:hidden;padding:80px 0 70px;min-height:640px;display:flex;align-items:center}
- .hero-photo{position:absolute;top:0;right:0;bottom:0;width:46%;pointer-events:none}
- .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
- /* лёгкий градиент, чтобы текст читался, если фото светлое */
- .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,0) 22%)}
-
- .hero-content{position:relative;z-index:2;max-width:600px}
+ .hero{position:relative;background:#f4f4f4;min-height:640px;display:flex;align-items:center;overflow:hidden}
+ .hero-inner{position:relative;z-index:2;width:100%;max-width:1140px;margin:0 auto;padding:60px 20px}
+ .hero-left{max-width:52%}
  .badge{display:inline-block;background:var(--accent);color:#fff;font-weight:700;padding:12px 24px;border-radius:50px;font-size:15px;margin-bottom:24px}
- h1{font-size:40px;font-weight:800;text-transform:uppercase;line-height:1.12;margin-bottom:20px}
- .intro{font-size:17px;color:#444;margin-bottom:26px;max-width:560px}
- .features{list-style:none;margin-bottom:30px}
+ h1{font-size:40px;font-weight:800;text-transform:uppercase;line-height:1.15;margin-bottom:20px;color:#1c2530}
+ .intro{font-size:17px;color:#555;margin-bottom:30px;max-width:560px}
+ .features{list-style:none;margin-bottom:34px}
  .features li{display:flex;gap:14px;align-items:center;margin-bottom:18px;font-size:16px}
  .f-ico{width:46px;height:46px;border-radius:12px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:17px;padding:16px 36px;border:none;border-radius:12px;cursor:pointer;text-decoration:none;transition:background .2s;font-family:inherit}
  .btn:hover{background:#d93a36}
+
+ /* Фото: жестко в правой части, без наложения на текст */
+ .hero-photo{position:absolute;top:0;right:0;bottom:0;width:46%;z-index:1}
+ .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+ .hero-photo::before{content:"";position:absolute;left:0;top:0;bottom:0;width:180px;
+   background:linear-gradient(90deg,#f4f4f4 0%,rgba(244,244,244,0) 100%);z-index:2;pointer-events:none}
 
  /* ===== CTA + QUIZ ===== */
  .cta{background:var(--blue);color:#fff;padding:60px 0 70px;text-align:center}
@@ -78,19 +79,26 @@
 
  /* ===== МОБИЛЬНАЯ ВЕРСИЯ ===== */
  @media(max-width:860px){
-   .hero{padding:36px 0 0;min-height:0;display:block}
-   .hero-photo{position:relative;width:100%;height:auto;pointer-events:auto}
-   .hero-photo::after{display:none}
-   .hero-photo img{height:auto;object-fit:contain;max-height:340px}
-   .hero-content{padding:0 20px 36px;max-width:none}
-   .badge{font-size:13px;padding:10px 16px;margin-bottom:16px}
-   h1{font-size:27px;margin-bottom:14px}
-   .intro{font-size:15px;margin-bottom:20px}
+   h1{font-size:27px}
+   .cta h2{font-size:23px}
+   .hero{min-height:0;display:block;padding:28px 0 36px}
+   .hero-inner{padding:0 20px;max-width:100%}
+   .hero-left{max-width:100%}
+   .badge{font-size:13px;padding:9px 16px;margin-bottom:16px}
+   .intro{font-size:15px;margin-bottom:22px}
    .features li{font-size:15px;margin-bottom:12px}
-   .f-ico{width:40px;height:40px;font-size:19px}
-   .btn{display:block;text-align:center}
-   .cta{padding:40px 0 50px}
-   .cta h2{font-size:22px}
+   .f-ico{width:38px;height:38px;font-size:18px;border-radius:10px}
+   /* ряд: преимущества слева, фото справа */
+   .mobile-row{display:flex;gap:14px;align-items:flex-end;margin-bottom:22px}
+   .mobile-row .features{flex:1;margin-bottom:0}
+   .mobile-row .hero-photo-m{flex:0 0 42%}
+   .mobile-row .hero-photo-m img{width:100%;height:210px;object-fit:cover;object-position:center top;border-radius:12px;display:block}
+   .hero-photo{display:none}
+   .btn{display:block;width:100%;text-align:center}
+   /* на десктопе mobile-row скрыт, на мобиле переносим туда фичи и фото */
+ }
+ @media(min-width:861px){
+   .mobile-row .hero-photo-m{display:none}
  }
 
  @media(max-width:640px){
@@ -104,25 +112,33 @@
 
 <!-- ============ HERO ============ -->
 <header class="hero">
- <!-- Фото: прижато к правому краю, на всю высоту секции, без рамок -->
- <div class="hero-photo">
-   <img src="master.jpg" alt="Мастер Дмитрий и оклеенный автомобиль"
-     onerror="this.onerror=null;this.src='https://placehold.co/900x1100/f5f5f5/999999?text=Фото+мастера+и+авто'">
- </div>
-
- <div class="container">
-  <div class="hero-content">
-   <span class="badge">Оклейка «под ключ» — без переплат посредникам</span>
-   <h1>Оклеим ваш автомобиль под&nbsp;ключ с&nbsp;гарантией и&nbsp;без переплат</h1>
-   <p class="intro">Я Дмитрий, мы с коллегами делаем <b>любую оклейку автомобилей</b>. Не завышаем стоимость — вы платите <b>только за пленку и работу мастеров</b>.</p>
-   <ul class="features">
-    <li><span class="f-ico">🏠</span><span><b>Оборудованный бокс</b> и мастера с опытом</span></li>
-    <li><span class="f-ico">📦</span><span>Свой <b>склад плёнок</b> — без ожидания и наценок</span></li>
-    <li><span class="f-ico">🛡️</span><span><b>Гарантия</b> на пленку и работу</span></li>
-   </ul>
-   <a href="#calc" class="btn">Рассчитать стоимость</a>
+  <!-- Фото: правая часть секции на всю высоту (десктоп) -->
+  <div class="hero-photo">
+    <img src="master.jpg" alt="Мастер по оклейке автомобилей"
+      onerror="this.onerror=null;this.src='https://placehold.co/900x1200/f4f4f4/999999?text=%D0%A4%D0%BE%D1%82%D0%BE';">
   </div>
- </div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <span class="badge">Оклейка «под ключ» — без переплат посредникам</span>
+      <h1>Оклеим ваш авто под&nbsp;ключ с&nbsp;гарантией и&nbsp;без переплат</h1>
+      <p class="intro">Я Дмитрий, мы с коллегами делаем <b>любую оклейку автомобилей</b>. Не завышаем стоимость — вы платите <b>только за пленку и работу мастеров</b>.</p>
+
+      <div class="mobile-row">
+        <ul class="features">
+          <li><span class="f-ico">🏠</span><span><b>Оборудованный бокс</b> и мастера с опытом</span></li>
+          <li><span class="f-ico">📦</span><span>Свой <b>склад плёнок</b> — без ожидания и наценок</span></li>
+          <li><span class="f-ico">🛡️</span><span><b>Гарантия</b> на пленку и работу</span></li>
+        </ul>
+        <div class="hero-photo-m">
+          <img src="master.jpg" alt="Мастер Дмитрий и оклеенный автомобиль"
+            onerror="this.onerror=null;this.src='https://placehold.co/520x560/f5f5f5/999999?text=%D0%A4%D0%BE%D1%82%D0%BE';">
+        </div>
+      </div>
+
+      <a href="#calc" class="btn">Рассчитать стоимость</a>
+    </div>
+  </div>
 </header>
 
 <!-- ============ ТЕСТ ============ -->
@@ -195,72 +211,71 @@ function render(){
  answersBox.innerHTML = "";
 
  if (s.type === "input" || s.type === "phone"){
- const inp = document.createElement("input");
- inp.type = s.type === "phone" ? "tel" : "text";
- inp.id = "quizInput";
- inp.placeholder = s.placeholder || "+7 (___) ___-__-__";
- inp.autocomplete = s.type === "phone" ? "tel" : "off";
- answersBox.appendChild(inp);
+  const inp = document.createElement("input");
+  inp.type = s.type === "phone" ? "tel" : "text";
+  inp.id = "quizInput";
+  inp.placeholder = s.placeholder || "+7 (___) ___-__-__";
+  inp.autocomplete = s.type === "phone" ? "tel" : "off";
+  answersBox.appendChild(inp);
 
- if (s.type === "phone"){
- /* Маска: поле сразу открывается с +7, остальные цифры форматируются автоматически */
- inp.value = "+7";
- answers[step] = "+7";
+  if (s.type === "phone"){
+   inp.value = "+7";
+   answers[step] = "+7";
 
- const consent = document.createElement("label");
- consent.className = "quiz-consent";
- consent.innerHTML = '<input type="checkbox" id="consent"> ' +
- 'Я принимаю условия <a href="#" style="color:#2b6cf6">политики конфиденциальности</a> ' +
- 'и даю согласие на обработку моих персональных данных';
- answersBox.appendChild(consent);
- consent.querySelector('#consent').addEventListener('change', validate);
+   const consent = document.createElement("label");
+   consent.className = "quiz-consent";
+   consent.innerHTML = '<input type="checkbox" id="consent"> ' +
+    'Я принимаю условия <a href="#" style="color:#2b6cf6">политики конфиденциальности</a> ' +
+    'и даю согласие на обработку моих персональных данных';
+   answersBox.appendChild(consent);
+   consent.querySelector('#consent').addEventListener('change', validate);
 
- inp.addEventListener('focus', function(){
- setTimeout(function(){ inp.setSelectionRange(inp.value.length, inp.value.length); }, 0);
- });
+   inp.addEventListener('focus', function(){
+    setTimeout(function(){ inp.setSelectionRange(inp.value.length, inp.value.length); }, 0);
+   });
 
- inp.addEventListener('input', function(){
- const raw = inp.value.replace(/\D/g, '');
- if (raw.length === 0){ inp.value = ""; answers[step] = ""; validate(); return; }
- let d = raw;
- if (d.charAt(0) === "8") d = "7" + d.slice(1);   /* начали с 8 — меняем на 7 */
- if (d.charAt(0) === "7") d = d.slice(1);          /* префикс +7 уже в поле */
- d = d.slice(0, 10);
- let out = "+7";
- if (d.length > 0) out += " (" + d.slice(0, 3);
- if (d.length >= 3) out += ")";
- if (d.length > 3) out += " " + d.slice(3, 6);
- if (d.length > 6) out += "-" + d.slice(6, 8);
- if (d.length > 8) out += "-" + d.slice(8, 10);
- inp.value = out;
- answers[step] = out;
- setTimeout(function(){ inp.setSelectionRange(out.length, out.length); }, 0);
- validate();
- });
+   inp.addEventListener('input', function(){
+    const raw = inp.value.replace(/\D/g, '');
+    if (raw.length === 0){ inp.value = ""; answers[step] = ""; validate(); return; }
+    let d = raw;
+    if (d.charAt(0) === "8") d = "7" + d.slice(1);
+    if (d.charAt(0) === "7") d = d.slice(1);
+    d = d.slice(0, 10);
+    let out = "+7";
+    if (d.length > 0) out += " (" + d.slice(0, 3);
+    if (d.length >= 3) out += ")";
+    if (d.length > 3) out += " " + d.slice(3, 6);
+    if (d.length > 6) out += "-" + d.slice(6, 8);
+    if (d.length > 8) out += "-" + d.slice(8, 10);
+    inp.value = out;
+    answers[step] = out;
+    setTimeout(function(){ inp.setSelectionRange(out.length, out.length); }, 0);
+    validate();
+   });
 
- validate();
- setTimeout(function(){ inp.focus(); }, 30);
+   validate();
+   setTimeout(function(){ inp.focus(); }, 30);
+  } else {
+   inp.value = answers[step] || "";
+   inp.addEventListener('input', function(){ answers[step] = inp.value; validate(); });
+   validate();
+   setTimeout(function(){ inp.focus(); }, 30);
+  }
  } else {
- inp.value = answers[step] || "";
- inp.addEventListener('input', function(){ answers[step] = inp.value; validate(); });
- validate();
- setTimeout(function(){ inp.focus(); }, 30);
- }
- } else {
- s.options.forEach(function(opt){
- const el = document.createElement("div");
- el.className = "opt" + (answers[step] === opt ? " sel" : "");
- el.innerHTML = '<span class="dot"></span><span>' + opt + '</span>';
- el.addEventListener("click", function(){
- answers[step] = opt;
- answersBox.querySelectorAll(".opt").forEach(function(o){ o.classList.remove("sel"); });
- el.classList.add("sel");
- validate();
- setTimeout(next, 250);
- });
- answersBox.appendChild(el);
- });
- if (answers[step]) validate();
+  s.options.forEach(function(opt){
+   const el = document.createElement("div");
+   el.className = "opt" + (answers[step] === opt ? " sel" : "");
+   el.innerHTML = '<span class="dot"></span><span>' + opt + '</span>';
+   el.addEventListener("click", function(){
+    answers[step] = opt;
+    answersBox.querySelectorAll(".opt").forEach(function(o){ o.classList.remove("sel"); });
+    el.classList.add("sel");
+    validate();
+    setTimeout(next, 250);
+   });
+   answersBox.appendChild(el);
+  });
+  if (answers[step]) validate();
  }
 }
 
@@ -268,13 +283,13 @@ function validate(){
  const s = steps[step];
  let ok = false;
  if (s.type === "phone"){
- const ph = document.getElementById('quizInput');
- const cs = document.getElementById('consent');
- ok = ph && ph.value.trim().replace(/\D/g,'').length === 11 && cs && cs.checked;
+  const ph = document.getElementById('quizInput');
+  const cs = document.getElementById('consent');
+  ok = ph && ph.value.trim().replace(/\D/g,'').length === 11 && cs && cs.checked;
  } else if (s.type === "input"){
- ok = (document.getElementById('quizInput').value.trim().length > 2);
+  ok = (document.getElementById('quizInput').value.trim().length > 2);
  } else {
- ok = !!answers[step];
+  ok = !!answers[step];
  }
  nextBtn.disabled = !ok;
 }
@@ -282,18 +297,17 @@ function validate(){
 function next(){
  const s = steps[step];
  if (s.type === "input" || s.type === "phone"){
- answers[step] = document.getElementById('quizInput').value.trim();
+  answers[step] = document.getElementById('quizInput').value.trim();
  }
  if (step < steps.length - 1){
- /* Цели Метрики: первый и второй шаги */
- if (typeof ym !== "undefined"){
- if (step === 0) ym(METRIKA_ID, "reachGoal", "step1_done");
- if (step === 1) ym(METRIKA_ID, "reachGoal", "step2_done");
- }
- step++;
- render();
+  if (typeof ym !== "undefined"){
+   if (step === 0) ym(METRIKA_ID, "reachGoal", "step1_done");
+   if (step === 1) ym(METRIKA_ID, "reachGoal", "step2_done");
+  }
+  step++;
+  render();
  } else {
- submit();
+  submit();
  }
 }
 
@@ -302,23 +316,22 @@ backBtn.addEventListener('click', function(){
  if (step > 0){ step--; render(); }
 });
 
-/* ---- Отправка в MAX ---- */
+/* ---- Отправка в Albato ---- */
 function submit(){
  const params = {
- car: answers[0] || "",
- state: answers[1] || "",
- service: answers[2] || "",
- film: answers[3] || "",
- term: answers[4] || "",
- messenger: answers[5] || "",
- phone: answers[6] || ""
+  car: answers[0] || "",
+  state: answers[1] || "",
+  service: answers[2] || "",
+  film: answers[3] || "",
+  term: answers[4] || "",
+  messenger: answers[5] || "",
+  phone: answers[6] || ""
  };
  const qs = Object.keys(params).map(function(k){
- return k + "=" + encodeURIComponent(params[k]);
+  return k + "=" + encodeURIComponent(params[k]);
  }).join("&");
  const url = ALBATO_WEBHOOK + "?" + qs + "&ts=" + Date.now();
 
- // Отправка GET-запросом (данные в адресе) — браузер не блокирует такие запросы
  new Image().src = url;
 
  quiz.style.display = "none";
