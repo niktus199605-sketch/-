@@ -16,7 +16,7 @@
  ym(115000707, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/115000707" style="position:absolute; left:-9999px;" alt=""></div></noscript>
-<!-- /Yandex.Метрика counter -->
+<!-- /Счетчик Яндекс.Метрики -->
 
 <style>
  :root{--accent:#f0403c;--blue:#2b6cf6;--dark:#1c2530}
@@ -31,13 +31,13 @@
  .badge{display:inline-block;background:#fdecec;color:var(--accent);font-weight:700;padding:10px 20px;border-radius:50px;font-size:15px;margin-bottom:22px}
  h1{font-size:38px;font-weight:800;text-transform:uppercase;line-height:1.15;margin-bottom:18px}
  .intro{font-size:17px;color:#555;margin-bottom:28px;max-width:520px}
- .features{list-style:none;margin-bottom:34px}
+ .features{list-style:none;margin-bottom:24px}
  .features li{display:flex;gap:14px;align-items:center;margin-bottom:16px;font-size:16px}
  .f-ico{width:46px;height:46px;border-radius:12px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:17px;padding:16px 36px;border:none;border-radius:12px;cursor:pointer;text-decoration:none;transition:background .2s;font-family:inherit}
  .btn:hover{background:#d93a36}
  .hero-right{flex:1;text-align:center}
- .hero-right img{max-width:100%;border-radius:14px}
+ .hero-right img{max-width:100%;border-radius:14px;height:auto}
 
  /* ===== CTA + QUIZ ===== */
  .cta{background:var(--blue);color:#fff;padding:60px 0 70px;text-align:center}
@@ -73,18 +73,53 @@
 
  footer{padding:30px 0;text-align:center;color:#777;font-size:14px}
 
+ /* ===== АДАПТИВНОСТЬ ПОД МОБИЛЬНУЮ ВЕРСИЮ (как на 3-м скрине) ===== */
  @media(max-width:860px){
- h1{font-size:29px}
- .cta h2{font-size:23px}
- .hero{padding:36px 0}
- .hero-grid{flex-direction:column}
- .hero-right{order:-1}
- .hero-right img{max-height:320px;object-fit:cover}
+   h1{font-size:29px}
+   .cta h2{font-size:23px}
+   .hero{padding:36px 0}
+
+   /* На мобильных делаем горизонтальный ряд: слева — преимущества и кнопка, справа — фото */
+   .hero-grid{
+     flex-direction:row;
+     flex-wrap:wrap;
+     gap:20px;
+   }
+
+   /* Левая колонка: заголовок, преимущества и кнопка занимают почти всю ширину */
+   .hero-left{
+     flex:0 0 calc(100% - 240px); /* оставляем место для фото справа */
+     order:1;
+     padding-right:10px;
+   }
+
+   /* Правая колонка: фото мастера — узкая, фиксированная ширина */
+   .hero-right{
+     flex:0 0 220px;
+     order:2;
+     text-align:right;
+     align-self:flex-end;
+   }
+   .hero-right img{
+     width:220px;
+     height:280px;
+     object-fit:cover;
+     object-position:top center;
+     border-radius:14px;
+   }
  }
+
+ /* На очень узких экранах возвращаем вертикальную раскладку */
+ @media(max-width:500px){
+   .hero-left{flex:0 0 100%; padding-right:0;}
+   .hero-right{flex:0 0 100%; text-align:center; align-self:center;}
+   .hero-right img{width:100%; max-width:420px; height:auto; max-height:360px;}
+ }
+
  @media(max-width:640px){
- .quiz-body{flex-direction:column;gap:16px;padding:24px 20px 6px;min-height:0}
- .quiz-q{font-size:21px}
- .quiz-footer{padding:18px 20px 22px}
+   .quiz-body{flex-direction:column;gap:16px;padding:24px 20px 6px;min-height:0}
+   .quiz-q{font-size:21px}
+   .quiz-footer{padding:18px 20px 22px}
  }
 </style>
 </head>
@@ -93,28 +128,37 @@
 <!-- ============ HERO ============ -->
 <header class="hero">
  <div class="container hero-grid">
- <div class="hero-left">
- <span class="badge">Оклейка «под ключ» — без переплат посредникам</span>
- <h1>Оклеим ваш автомобиль под&nbsp;ключ с&nbsp;гарантией и&nbsp;без переплат</h1>
- <p class="intro">Я Дмитрий, мы с коллегами делаем <b>любую оклейку автомобилей</b>. Не завышаем стоимость — вы платите <b>только за пленку и работу мастеров</b>.</p>
- <ul class="features">
- <li><span class="f-ico">🏠</span><span><b>Оборудованный бокс</b> и мастера с опытом</span></li>
- <li><span class="f-ico">📦</span><span>Свой <b>склад плёнок</b> — без ожидания и наценок</span></li>
- <li><span class="f-ico">🛡️</span><span><b>Гарантия</b> на пленку и работу</span></li>
- </ul>
- <a href="#calc" class="btn">Рассчитать стоимость</a>
- </div>
- <div class="hero-right">
- <img src="master.jpg" alt="Мастер Дмитрий и оклеенный автомобиль"
- onerror="this.onerror=null;this.src='https://placehold.co/520x560/f5f5f5/999999?text=Фото+мастера+и+авто'">
- </div>
+
+  <!-- ЛЕВАЯ ЧАСТЬ: заголовок, описание, преимущества и кнопка -->
+  <div class="hero-left">
+   <span class="badge">Оклейка «под ключ» — без переплат посредникам</span>
+   <h1>Оклеим ваш автомобиль под&nbsp;ключ с&nbsp;гарантией и&nbsp;без переплат</h1>
+   <p class="intro">Я Дмитрий, мы с коллегами делаем <b>любую оклейку автомобилей</b>. Не завышаем стоимость — вы платите <b>только за пленку и работу мастеров</b>.</p>
+
+   <!-- Список преимуществ -->
+   <ul class="features">
+    <li><span class="f-ico">🏠</span><span><b>Оборудованный бокс</b> и мастера с опытом</span></li>
+    <li><span class="f-ico">📦</span><span>Свой <b>склад плёнок</b> — без ожидания и наценок</span></li>
+    <li><span class="f-ico">🛡️</span><span><b>Гарантия</b> на пленку и работу</span></li>
+   </ul>
+
+   <!-- Кнопка сразу под преимуществами -->
+   <a href="#calc" class="btn">Рассчитать стоимость</a>
+  </div>
+
+  <!-- ПРАВАЯ ЧАСТЬ: фото мастера (на мобильных — справа) -->
+  <div class="hero-right">
+   <img src="master.jpg" alt="Мастер Дмитрий и оклеенный автомобиль"
+    onerror="this.onerror=null;this.src='https://placehold.co/520x560/f5f5f5/999999?text=Фото+мастера+и+авто'">
+  </div>
+
  </div>
 </header>
 
 <!-- ============ ТЕСТ ============ -->
 <section class="cta" id="calc">
  <div class="container">
- <h2>Не надо переплачивать — просто сравните цены</h2>
+ <h2>Не нужно переплачивать — просто сравните цены</h2>
  <p class="sub">Ответьте на 7 коротких вопросов — и мы рассчитаем точную стоимость оклейки</p>
 
  <div class="quiz-card" id="quiz">
@@ -189,7 +233,7 @@ function render(){
  answersBox.appendChild(inp);
 
  if (s.type === "phone"){
- /* Маска: поле сразу открывается с +7, дальше цифры форматируются сами */
+ /* Маска: поле сразу открывается с +7, остальные цифры форматируются автоматически */
  inp.value = "+7";
  answers[step] = "+7";
 
@@ -239,8 +283,8 @@ function render(){
  el.innerHTML = '<span class="dot"></span><span>' + opt + '</span>';
  el.addEventListener("click", function(){
  answers[step] = opt;
- answersBox.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
- el.classList.add('sel');
+ answersBox.querySelectorAll(".opt").forEach(function(o){ o.classList.remove("sel"); });
+ el.classList.add("sel");
  validate();
  setTimeout(next, 250);
  });
