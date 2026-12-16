@@ -25,21 +25,19 @@
  .container{max-width:1140px;margin:0 auto;padding:0 20px}
 
  /* ===== HERO ===== */
- .hero{background:linear-gradient(90deg,#fff 55%,#f2f2f2 100%);padding:60px 0}
+ /* Секция без перепадов фона: фото прижато к правому краю и тянется на всю высоту, как у конкурента */
+ .hero{position:relative;overflow:hidden;padding:80px 0 70px;min-height:640px;display:flex;align-items:center}
+ .hero-photo{position:absolute;top:0;right:0;bottom:0;width:46%;pointer-events:none}
+ .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+ /* лёгкий градиент, чтобы текст читался, если фото светлое */
+ .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,0) 22%)}
 
- /* Сетка героя: текст сверху на всю ширину, ниже — преимущества слева и фото справа */
- .hero-grid{display:grid;gap:36px 40px;grid-template-columns:1.05fr 1fr;grid-template-areas:"text photo" "feat photo" "btn photo";align-items:center}
- .hero-text{grid-area:text}
- .features{grid-area:feat;align-self:end}
- .hero-right{grid-area:photo;align-self:center;text-align:center}
- .hero-right img{max-width:100%;border-radius:14px;height:auto}
- .hero-grid .btn{grid-area:btn;justify-self:start}
-
- .badge{display:inline-block;background:#fdecec;color:var(--accent);font-weight:700;padding:10px 20px;border-radius:50px;font-size:15px;margin-bottom:22px}
- h1{font-size:38px;font-weight:800;text-transform:uppercase;line-height:1.15;margin-bottom:18px}
- .intro{font-size:17px;color:#555;margin-bottom:28px;max-width:520px}
- .features{list-style:none;margin-bottom:0}
- .features li{display:flex;gap:14px;align-items:center;margin-bottom:16px;font-size:16px}
+ .hero-content{position:relative;z-index:2;max-width:600px}
+ .badge{display:inline-block;background:var(--accent);color:#fff;font-weight:700;padding:12px 24px;border-radius:50px;font-size:15px;margin-bottom:24px}
+ h1{font-size:40px;font-weight:800;text-transform:uppercase;line-height:1.12;margin-bottom:20px}
+ .intro{font-size:17px;color:#444;margin-bottom:26px;max-width:560px}
+ .features{list-style:none;margin-bottom:30px}
+ .features li{display:flex;gap:14px;align-items:center;margin-bottom:18px;font-size:16px}
  .f-ico{width:46px;height:46px;border-radius:12px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:17px;padding:16px 36px;border:none;border-radius:12px;cursor:pointer;text-decoration:none;transition:background .2s;font-family:inherit}
  .btn:hover{background:#d93a36}
@@ -78,37 +76,21 @@
 
  footer{padding:30px 0;text-align:center;color:#777;font-size:14px}
 
- /* ===== МОБИЛЬНАЯ ВЕРСИЯ (как на образце) ===== */
+ /* ===== МОБИЛЬНАЯ ВЕРСИЯ ===== */
  @media(max-width:860px){
-   h1{font-size:29px}
-   .cta h2{font-size:23px}
-   .hero{padding:36px 0}
-
-   /* Заголовок и описание — на всю ширину, ниже в одну строку:
-      слева преимущества, справа фото, кнопка — на всю ширину под ними */
-   .hero-grid{
-     grid-template-columns:1.15fr 1fr;
-     grid-template-areas:
-       "text text"
-       "feat photo"
-       "btn btn";
-     gap:0 14px;
-     align-items:end;
-   }
-   .features{margin-bottom:6px}
-   .features li{font-size:15px;gap:10px}
-   .f-ico{width:42px;height:42px;font-size:20px}
-
-   .hero-right{align-self:end}
-   .hero-right img{
-     width:100%;
-     max-height:300px;
-     object-fit:cover;
-     object-position:center bottom;
-     border-radius:14px;
-   }
-
-   .hero-grid .btn{width:100%;text-align:center;justify-self:stretch;margin-top:22px}
+   .hero{padding:36px 0 0;min-height:0;display:block}
+   .hero-photo{position:relative;width:100%;height:auto;pointer-events:auto}
+   .hero-photo::after{display:none}
+   .hero-photo img{height:auto;object-fit:contain;max-height:340px}
+   .hero-content{padding:0 20px 36px;max-width:none}
+   .badge{font-size:13px;padding:10px 16px;margin-bottom:16px}
+   h1{font-size:27px;margin-bottom:14px}
+   .intro{font-size:15px;margin-bottom:20px}
+   .features li{font-size:15px;margin-bottom:12px}
+   .f-ico{width:40px;height:40px;font-size:19px}
+   .btn{display:block;text-align:center}
+   .cta{padding:40px 0 50px}
+   .cta h2{font-size:22px}
  }
 
  @media(max-width:640px){
@@ -122,53 +104,50 @@
 
 <!-- ============ HERO ============ -->
 <header class="hero">
- <div class="container hero-grid">
+ <!-- Фото: прижато к правому краю, на всю высоту секции, без рамок -->
+ <div class="hero-photo">
+   <img src="master.jpg" alt="Мастер Дмитрий и оклеенный автомобиль"
+     onerror="this.onerror=null;this.src='https://placehold.co/900x1100/f5f5f5/999999?text=Фото+мастера+и+авто'">
+ </div>
 
-  <div class="hero-text">
+ <div class="container">
+  <div class="hero-content">
    <span class="badge">Оклейка «под ключ» — без переплат посредникам</span>
    <h1>Оклеим ваш автомобиль под&nbsp;ключ с&nbsp;гарантией и&nbsp;без переплат</h1>
    <p class="intro">Я Дмитрий, мы с коллегами делаем <b>любую оклейку автомобилей</b>. Не завышаем стоимость — вы платите <b>только за пленку и работу мастеров</b>.</p>
+   <ul class="features">
+    <li><span class="f-ico">🏠</span><span><b>Оборудованный бокс</b> и мастера с опытом</span></li>
+    <li><span class="f-ico">📦</span><span>Свой <b>склад плёнок</b> — без ожидания и наценок</span></li>
+    <li><span class="f-ico">🛡️</span><span><b>Гарантия</b> на пленку и работу</span></li>
+   </ul>
+   <a href="#calc" class="btn">Рассчитать стоимость</a>
   </div>
-
-  <ul class="features">
-   <li><span class="f-ico">🏠</span><span><b>Оборудованный бокс</b> и мастера с опытом</span></li>
-   <li><span class="f-ico">📦</span><span>Свой <b>склад плёнок</b> — без ожидания и наценок</span></li>
-   <li><span class="f-ico">🛡️</span><span><b>Гарантия</b> на пленку и работу</span></li>
-  </ul>
-
-  <div class="hero-right">
-   <img src="master.jpg" alt="Мастер Дмитрий и оклеенный автомобиль"
-    onerror="this.onerror=null;this.src='https://placehold.co/520x560/f5f5f5/999999?text=Фото+мастера+и+авто'">
-  </div>
-
-  <a href="#calc" class="btn">Рассчитать стоимость</a>
-
  </div>
 </header>
 
 <!-- ============ ТЕСТ ============ -->
 <section class="cta" id="calc">
  <div class="container">
- <h2>Не нужно переплачивать — просто сравните цены</h2>
- <p class="sub">Ответьте на 7 коротких вопросов — и мы рассчитаем точную стоимость оклейки</p>
+  <h2>Не нужно переплачивать — просто сравните цены</h2>
+  <p class="sub">Ответьте на 7 коротких вопросов — и мы рассчитаем точную стоимость оклейки</p>
 
- <div class="quiz-card" id="quiz">
- <div class="quiz-progress"><div class="quiz-bar" id="quizBar"></div></div>
- <div class="quiz-body">
- <div class="quiz-q" id="quizTitle"></div>
- <div class="quiz-answers" id="quizAnswers"></div>
- </div>
- <div class="quiz-footer">
- <span class="quiz-step" id="quizStep"></span>
- <div class="quiz-nav">
- <button class="nav-back" id="backBtn" type="button">←</button>
- <button class="nav-next" id="nextBtn" type="button">Далее →</button>
- </div>
- </div>
- </div>
+  <div class="quiz-card" id="quiz">
+   <div class="quiz-progress"><div class="quiz-bar" id="quizBar"></div></div>
+   <div class="quiz-body">
+    <div class="quiz-q" id="quizTitle"></div>
+    <div class="quiz-answers" id="quizAnswers"></div>
+   </div>
+   <div class="quiz-footer">
+    <span class="quiz-step" id="quizStep"></span>
+    <div class="quiz-nav">
+     <button class="nav-back" id="backBtn" type="button">←</button>
+     <button class="nav-next" id="nextBtn" type="button">Далее →</button>
+    </div>
+   </div>
+  </div>
 
- <div id="success">✅ Заявка отправлена! Дмитрий свяжется с вами в ближайшее время.</div>
- <div id="error">⚠️ Не удалось отправить автоматически.<br>Позвоните: <a href="tel:+79397869918" style="color:#2b6cf6;font-weight:700">+7 (939) 786-99-18</a> или напишите в MAX</div>
+  <div id="success">✅ Заявка отправлена! Дмитрий свяжется с вами в ближайшее время.</div>
+  <div id="error">⚠️ Не удалось отправить автоматически.<br>Позвоните: <a href="tel:+79397869918" style="color:#2b6cf6;font-weight:700">+7 (939) 786-99-18</a> или напишите в MAX</div>
  </div>
 </section>
 
